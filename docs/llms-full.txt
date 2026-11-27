@@ -11,7 +11,7 @@
 
 在你常用的 AI Agent 工具里，用一句话找到、体验、创建并调优会接打真实电话的 AI 数字员工。
 
-`whobot-phonecall-skill` 是呼波特（WhoBot）官方 Agent Skill，当前版本 **2.1.5**，配套官方命令行工具 `@whobot/cli`（协议 **2**）。Skill 本身是纯文本说明（`SKILL.md` + 参考资料），由宿主 Agent 读取后调用 CLI 完成业务操作；账号、员工和费用都在呼波特服务端。
+`whobot-phonecall-skill` 是呼波特（WhoBot）官方 Agent Skill，当前版本 **2.1.7**，配套官方命令行工具 `@whobot/cli`（协议 **2**）。Skill 本身是纯文本说明（`SKILL.md` + 参考资料），由宿主 Agent 读取后调用 CLI 完成业务操作；账号、员工和费用都在呼波特服务端。
 
 ## 能做什么
 
@@ -409,7 +409,7 @@ openclaw skills install @whobot/whobot-phonecall-skill --global
 
 条目页面：<https://clawhub.ai/whobot/whobot-phonecall-skill>（组织 `whobot`）。另有个人发布者条目 `@whobot-ai/whobot-phonecall-skill`，两者内容同源，装一个即可。
 
-ClawHub 发布版本与 Skill 文件版本分别管理。当前 GitHub 中的 Skill 文件版本为 2.1.5；ClawHub 已上线内容以各条目页面为准。
+ClawHub 发布版本与 Skill 文件版本分别管理。当前 GitHub 中的 Skill 文件版本为 2.1.7；ClawHub 已上线内容以各条目页面为准。
 
 ## 方式二：npx skills
 
@@ -691,62 +691,76 @@ Skill 会照实说没有，并建议用你们的资料或销售录音做一个�
 
 # 个人助理
 
-个人助理（Personal Agent）面向个人，替你给别人打电话办事，如餐厅订位；现在能办哪些事，以系统返回的个人助理为准。它是单独的一套用法，不走[体验通话](https://www.whobot.com/skills/docs/guide/try-a-call.html)里的标杆试打；标杆列表里也能看到同一个员工，那里只是普通体验，不会替你打给别人。
+个人助理（Personal Agent）面向个人，替你打电话把事办成。现在有哪些助理、每个能办什么、要问哪些信息、怎么讲结果，都以系统返回为准，Skill 按每个助理的说明书办。它是单独的一套用法，不走[体验通话](https://www.whobot.com/skills/docs/guide/try-a-call.html)里的标杆试打；标杆列表里也能看到同一个员工，那里只是普通体验，不会替你打给别人。
+
+## 现有助理
+
+以下是 2026-11 系统返回的助理，以实际返回为准：
+
+| 助理 | 能办的事 |
+|---|---|
+| 订餐助理 | 替你给餐厅打电话订位，打完告诉你结果、录音和文字对话 |
+| 电话提醒助理 | 到点给你或你的家人、同事打电话提醒，对方能在电话里确认、推迟 |
 
 ## 你可以这样说
 
 - 帮我给这家店打电话订个位。
-- 用个人助理替我打个电话问一下。
+- 明早 8 点打电话提醒我妈吃降压药。
+- 我还有哪些提醒？昨天那通打得怎么样？
 - 个人助理还剩多少分钟？给个人助理充点分钟。
-- 个人助理的钱怎么退？代拨记录和录音在哪看？
 
 ## 会发生什么
 
-1. Skill 按你要办的事选个人助理；现在还不支持的事会如实说明，不拿别的个人助理凑。
-2. 本次对话第一次用个人助理时，Skill 先介绍它现在能办的事、怎么计费和网站地址，同时问办这件事需要的信息。
-3. 要收集哪些信息按个人助理的说明书来，缺的一次问完，日期时间换算成具体日期和时刻。你在网站设置里填过的信息（如回电号码，没设置时就是登录手机号）会自动带上，不再追问；确认卡上能看到，要改直接说。
-4. 系统返回**确认卡**，你确认后直接拨出，不需要验证码，也不会打给你本人。余额不足 5 分钟时，确认卡会建议先充值。
-5. Skill 自动等待结果，结束后给出接听情况、通话时长、通话摘要、完整文字对话和录音；接通的电话还会给出网站上这一单的记录链接。没打通会如实说明，只建议稍后再试，不会自动重拨。余额不多时，讲完结果会问你要不要现在充值，不替你决定。
+1. Skill 按你要办的事选助理；现在还不支持的事会如实说明，不拿别的助理凑。
+2. 本次对话第一次用某个助理时，Skill 先介绍它能办的事、怎么计费和网站地址，同时问需要的信息；要问哪些信息按这个助理的说明书，缺的一次问完，日期时间换算成具体日期和时刻。你在网站设置里填过的信息（如称呼、回电号码）会自动带上，不再追问。
+3. 拨打订位电话、建提醒、添加联系人、充值这类操作会先给**确认卡**，你明确同意后才执行。
+4. 订位电话拨出后 Skill 自动等待结果；电话提醒到点才打，之后可以随时问结果。结果包括接听情况、通话总结、完整文字对话和录音，最后给出网站上这一条的记录链接。没打通会如实说明，不会自动重拨。
 
-## 代拨号码
+你的个人手机号在对话里只写尾号；餐厅等对外营业的电话完整展示。
 
-号码从哪来，按个人助理的说明书：有的由系统按名称和区域查号，有的要你给号码。
+## 订餐助理
 
-- 系统查到多家时，用选择卡让你选。
-- 系统查不到或暂时查不了时，Skill 转述提示，再按说明书处理。
-- 号码是 Skill 自己查到的：会告诉你号码和来源，你确认后再拨。
-- 不编号码、不猜号码，不用来源不明的号码；换一个号码再打之前会先问你。
+- 不知道餐厅电话时，按店名和区域由系统查号；查到多家时用选择卡让你选。号码是 Skill 自己查到的，会告诉你号码和来源，你确认后再拨。
+- 回电号码可以留登录手机号，也可以留已验证联系人的称呼（如“小艾”），系统换成对方的号码。
+- 不编号码、不猜号码；同一个号码每天能被拨打的次数有上限，用完时 Skill 只转述，不会换号码或换账号重试。
 
-## 计费与次数
+## 电话提醒助理
 
-- 接通才计时，按通话时长扣个人助理的分钟（不足 1 分钟按 1 分钟），没接通不扣；新用户送分钟。单价和剩余分钟以确认卡和余额查询的返回为准。
-- 登录手机号不限代拨次数；同一个号码每天被代拨的次数有上限，用完时 Skill 只转述，不会换号码或换账号重试。
+- 可以提醒你本人，也可以提醒家人、同事；重复可选不重复、每天、每周、工作日（工作日只排除周六周日，不认节假日）。
+- 提醒别人前，对方要先通过验证：你给出对方的称呼和手机号，确认后系统给对方发验证短信，你把对方收到的 6 位验证码告诉 Skill（10 分钟内有效）；也可以让对方点短信链接同意。不方便在对话里给号码时，可以只登记称呼，再到网站联系人页填写号码。
+- 第一次建提醒时会请你选来电声音，可以先试听。
+- 只做到点提醒，不替你跟对方谈事情，不用于催收、推销。
+- 对方在电话里说的紧急情况，Skill 会第一时间告诉你；对方让转告的话会原样转告，系统不会据此自动推迟或停打，要改由你决定。
+
+## 计费
+
+接通才计费，按分钟扣个人助理的余额；单价和剩余分钟以确认卡和余额查询的返回为准。
 
 ## 余额与充值
 
 个人助理的分钟按登录手机号单独计，和企业账户余额是两本账，见[账号与余额](https://www.whobot.com/skills/docs/guide/account.html#查余额)。
 
 - **查余额**：Skill 告诉你“个人助理还剩 X 分钟”；上次通话超出余额时，会说明欠多少分钟，充值后先抵扣。
-- **充值**：代拨时分钟不够或欠费、查余额不足 1 分钟、确认卡或通话结果建议充值而你同意，或你主动要充值时，Skill 用选择卡让你选充值方式：去网站充值、微信支付或支付宝。选微信或支付宝后再选档位（只列充值后够打一通电话的档位），Skill 在对话里给出付款码和付款页链接。
-- **到账**：付好后告诉 Skill，它会查是否到账；到账后问你要不要接着发起刚才的代拨，并重新给确认卡。还没到账时等你再说，不会自己反复查。
+- **充值**：分钟不够、欠费，或你主动要充值时，Skill 先问你去网站充值还是在对话里扫码付款；扫码付款时让你选档位和支付方式，确认后给出付款码。
+- **到账**：付好后告诉 Skill，它会查是否到账；到账后问你要不要接着办刚才的代拨或提醒，并重新给确认卡。还没到账时等你再说，不会自己反复查。
 
 Skill 不替你选充值方式或档位，不会在你没选时下单，也不会重复下单。
 
 ## 网站、记录、退款与发票
 
-个人助理有自己的网站 <https://dingcan.whobot.com/>，用登录呼波特的同一个手机号、短信验证码登录，代拨的电话都能在网站上看到：
+个人助理的网站是管理平台个人空间 <https://work.whobot.com/login?entry=personal>，用登录呼波特的同一个手机号、短信验证码登录，对话里办的代拨和提醒都能在网站上看到：
 
-- 概览：剩余分钟和最近的代拨记录。
-- 订位记录：每通代拨电话的结果、录音和文字对话，可以删除某一单的录音和对话；觉得结果或计费不对，在那条记录里点「结果不对？告诉我们」。
+- 记录：每通电话的结果、录音和文字对话；订位记录可以删除某一单的录音和对话，觉得结果或计费不对，在那条记录里点「结果不对？告诉我们」。
+- 联系人：电话提醒可以提醒的人和验证状态。
 - 钱包：充值（微信、支付宝）、看充值记录、申请退款、看退款进度。
-- 设置：打电话时用的信息（如称呼、回电号码、开场白），代拨时会用作默认信息；短信通知、更换手机号、已授权的 AI 助手、导出个人信息和注销账号。
+- 设置：打电话时用的信息（如称呼、回电号码、来电声音），代拨和提醒时会用作默认信息。
 
-网站上不能发起代拨，代拨在对话里发起。
+网站上不能发起订位电话，订位在对话里发起；电话提醒在网站上也能新建，和对话里建的是同一份。
 
-- **退款**：对话里不能退款，请到网站[钱包页](https://dingcan.whobot.com/app/wallet)点「申请退款」。没用完的充值分钟按充值时的单价原路退回（退到微信零钱一般几分钟到账，退到银行卡 1–3 个工作日）；赠送的分钟不能退；通话进行中不能申请。完整规则见[计费与退款规则](https://dingcan.whobot.com/legal/terms#pricing)。
+- **退款**：对话里不能退款，请到网站[钱包页](https://work.whobot.com/p/wallet)点「申请退款」。没用完的充值分钟按充值时的单价原路退回（退到微信零钱一般几分钟到账，退到银行卡 1–3 个工作日）；赠送的分钟不能退；通话进行中不能申请。完整规则见[计费与退款规则](https://assistant.whobot.com/legal/terms#pricing)。
 - **发票**：在网站钱包页点「联系客服」，提供充值订单号（钱包的充值记录里能看到）和开票信息，客服核实后开电子普通发票。
 
-个人助理的充值、退款和发票都在这个网站办理，不走企业管理平台。
+个人助理的充值、退款和发票都在个人空间办理，和企业的财务资金中心、发票管理分开。
 
 ---
 
@@ -943,7 +957,7 @@ Skill 会把以下内容说清楚，等你明确回复“确认”才上传（�
 ```text
 whobot-phonecall-skill/
 ├── SKILL.md          # 入口：身份、说话方式、路由表、规则、动作表
-├── release.json      # skillVersion 2.1.5、protocol 2、CLI 包名与渠道、协议链接
+├── release.json      # skillVersion 2.1.7、protocol 2、CLI 包名与渠道、协议链接
 └── references/       # 按需读取的旅程说明
     ├── protocol.md       协议执行与示例
     ├── setup.md          安装、自检与排障
@@ -952,7 +966,7 @@ whobot-phonecall-skill/
     ├── find-benchmark.md 找标杆
     ├── benchmark-page.md 标杆介绍页模板（宿主预览面板）
     ├── try-a-call.md     通话体验
-    ├── personal-assistant.md 个人助理代拨、余额与充值
+    ├── personal-assistant.md 个人助理通用流程（按服务端说明书）
     ├── create-agent.md   创建员工
     ├── adjust-agent.md   调优、撤销与员工状态
     └── leads.md          线索与线索包
@@ -965,7 +979,7 @@ Skill 只含纯文本，不含脚本、二进制或密钥。所有业务动作�
 第一次用到 CLI 时运行：
 
 ```bash
-whobot status --skill 2.1.5
+whobot status --skill 2.1.7
 ```
 
 - 命令不存在或协议不是 2：按 setup 安装 / 更新（`npx --yes @whobot/cli@latest install`）。
@@ -1012,7 +1026,7 @@ whobot status --skill 2.1.5
 | 账号 | `whobot login --phone <手机号>`、`whobot logout`、`whobot reset`、`whobot balance` |
 | 员工 | `whobot agents list --benchmark --need <原话>`、`whobot agents list --mine`、`whobot agents show <agent>` |
 | 通话 | `whobot call start <agent> --via web|phone`、`whobot call show`、`whobot call wait`、`whobot call cancel` |
-| 个人助理 | `whobot assistant list`、`whobot assistant show <agent>`、`whobot assistant call <agent> …`、`whobot assistant result <callRef>`、`whobot assistant balance`、`whobot assistant recharge` |
+| 个人助理 | `whobot assistant list`、`whobot assistant show <助理名>`、`whobot <助理名> <工具名> --参数名 值`、`whobot <助理名> <工具名> --help` |
 | 创建 | `whobot agents create --recording|--document|--benchmark|--business-text …`、`whobot ops list`、`whobot ops show <op>` |
 | 调优 | `whobot agents tune <agent> …`、`whobot agents versions <agent>`、`whobot agents revert <agent>` |
 | 线索 | `whobot leads template <agent>`、`whobot leads upload <agent> …`、`whobot packages list|show|pause|resume` |
@@ -1070,7 +1084,7 @@ whobot status --skill 2.1.5
 对 Agent 说“帮我看看为什么用不了”，Skill 会运行 `whobot doctor`。你也可以自己在终端运行：
 
 ```bash
-whobot status --skill 2.1.5
+whobot status --skill 2.1.7
 whobot doctor --pretty
 ```
 
@@ -1209,7 +1223,7 @@ whobot doctor --pretty
 
 | 项目 | 值 |
 |---|---|
-| Skill 文件版本（`SKILL.md` / `release.json`） | 2.1.5 |
+| Skill 文件版本（`SKILL.md` / `release.json`） | 2.1.7 |
 | CLI 协议 | 2 |
 | CLI 包 | `@whobot/cli`，渠道 `latest`，Node.js ≥ 20 |
 | ClawHub 发布版本 | 独立发布，以各条目页面显示的已上线版本为准 |
@@ -1228,6 +1242,8 @@ Skill 文件版本和 ClawHub 发布版本分别管理：ClawHub 每次上传都
 | skills.sh | <https://www.skills.sh/whobot-ai/skills/whobot-phonecall-skill> | 以 GitHub 为源，按安装记录收录 |
 
 ## 历史
+
+- **2.1.7**（2026-11）：同步上游新版（含未单独发布的 2.1.6），个人助理改为通用流程：现有哪些助理、每个能办什么、要问哪些信息、怎么讲结果，以及余额、充值、退款和网站，都按服务端返回的说明书办，命令改为 `whobot <助理名> <工具名>`，服务端新增的电话提醒助理也按这套流程使用；个人手机号仍只写尾号，商家、门店等对外营业的电话（如个人助理要拨打的对方号码）完整展示。
 
 - **2.1.5**（2026-11）：同步上游新版，个人助理说明改为通用规则，能办哪些事以系统返回的个人助理为准，第一次使用时先介绍能办的事、计费方式和网站；用户在呼波特订餐网站里的设置（如回电号码）自动带上，不再追问；余额不足 5 分钟时在确认卡和通话结果后提示充值；接通的电话给出网站上这一单的记录链接；升级时遇到“已有一次更新正在进行”，改用确认卡上的具体版本执行一次安装命令继续。
 
@@ -1315,7 +1331,7 @@ Skill 也发布在 ModelScope 魔搭：<https://modelscope.cn/skills/WhoBot/whob
 ```markdown
 ---
 name: whobot-phonecall-skill
-version: 2.1.5
+version: 2.1.7
 display_name: 呼波特AI电话数字员工
 display_name_en: whobot-phonecall-skill
 description_zh: >
@@ -1347,7 +1363,7 @@ description: >
 
 用户只问介绍、能做什么、价格或案例时，不运行任何命令，也不检查或升级版本，直接按 [product](references/product.md) 的“介绍标准回答”回复；等用户选了具体动作（体验、创建、上传线索等）再做第一次预检。
 
-运行 `whobot status --skill 2.1.5`，读 [协议执行与示例](references/protocol.md)。无命令或协议非 2 时按 [setup](references/setup.md) 安装或更新；安装一次仍失败或宿主不能运行命令时，按下方“不登录也能做的事”的最后一段继续，不停在安装上。预检 `stop` 时停止业务，按 setup 升级后重查；升级被活动网页通话阻止时，先按 setup 的恢复流程处理当前通话。通过后本轮不重复预检；新任务、更新或失败后重查。查网页通话进度用 `whobot call show`，查已受理电话结果用 `whobot call result <callRef>`（个人助理代拨用 `whobot assistant result <callRef>`），不凭记忆回答。宿主命令超时至少设为 130 秒。
+运行 `whobot status --skill 2.1.7`，读 [协议执行与示例](references/protocol.md)。无命令或协议非 2 时按 [setup](references/setup.md) 安装或更新；安装一次仍失败或宿主不能运行命令时，按下方“不登录也能做的事”的最后一段继续，不停在安装上。预检 `stop` 时停止业务，按 setup 升级后重查；升级被活动网页通话阻止时，先按 setup 的恢复流程处理当前通话。通过后本轮不重复预检；新任务、更新或失败后重查。查网页通话进度用 `whobot call show`，查已受理电话结果用 `whobot call result <callRef>`（个人助理按它的说明书查），不凭记忆回答。宿主命令超时至少设为 130 秒。
 
 ## 不登录也能做的事
 
@@ -1363,7 +1379,7 @@ description: >
 - 一轮只说一遍：执行前最多说一句很短的过渡，拿到结果只说结论和下一步，不重复上一轮说过的话。
 - 卡片、确认卡和选择卡上已有的内容，不在回复里再写一遍。不用 emoji；需要对比时可以用表格。例外：产品介绍按 product.md 的“介绍标准回答”排版。
 - 只说系统给出的数：费用、进度、数量都以命令输出为准，输出里没有就不说，不估算、不推测原因。
-- 回复、选择卡和确认卡中的手机号，取本次用户提供或工具返回号码的后四位，写成“尾号 XXXX”，并结合用途说明，如“登录手机号尾号 8951”“试打目标手机号尾号 5281”。实际调用使用完整手机号，`next.command` 按协议原样执行；尾号用于面向用户的表述；通话逐句记录按工具返回的原文展示，不缩写或改动原句。例外：呼入标杆的 `experiencePhone` 是公开体验号码，必须完整展示，不能只显示尾号。
+- 回复、选择卡和确认卡中的个人手机号（登录手机号、试打目标等），取本次用户提供或工具返回号码的后四位，写成“尾号 XXXX”，并结合用途说明，如“登录手机号尾号 8951”“试打目标手机号尾号 5281”。实际调用使用完整手机号，`next.command` 按协议原样执行；尾号用于面向用户的表述；通话逐句记录按工具返回的原文展示，不缩写或改动原句。例外：公开号码完整展示，不能只显示尾号，包括呼入标杆的 `experiencePhone`，以及商家、门店等对外营业的电话（如个人助理确认卡里要拨打的对方号码、结果里的 `phone`）；用户问这类号码时照完整号码回答。
 - 用户这一轮提了新要求，先办新要求；不替用户回答自己上一轮问的问题。
 - 出问题说清"是什么、怎么办"。只有两种情况出排障报告（`whobot support`）、引导联系客服：同一件事连续两次遇到系统故障（错误类别为 `unavailable` 或 `internal`；`unavailable` 且 `retry.safe` 为 false 时第一次就可以给），或用户主动要找客服、人工。查不到地点、电话没人接或没拨出、号码当日次数用完、信息缺失或有误、限流，都是正常结果，不算故障：按返回的文案说明，引导用户补充、换个说法或稍后再试，不出排障报告、不推客服，连续多次也一样。调优结果有需要人工处理的条目时，按 [adjust-agent](references/adjust-agent.md) 说明训练需求太高级了、请用户联系商务安排专家帮忙训练，并给客服二维码，也不出排障报告。
 
@@ -1415,15 +1431,14 @@ description: >
 | 介绍某个标杆、看介绍视频、听案例录音或看对话 | [find-benchmark](references/find-benchmark.md) 的“介绍标杆”（不需要登录） |
 | 不登录能做什么、不想登录、登录不了 | 上方“不登录也能做的事” |
 | 网页或电话体验、我的员工试打 | [try-a-call](references/try-a-call.md) |
-| 帮我订餐厅、替我打个电话办事、个人助理 / Personal Agent | [personal-assistant](references/personal-assistant.md) |
+| 帮我给餐厅订位、替我打个电话办事、个人助理 / Personal Agent | [personal-assistant](references/personal-assistant.md) |
 | 用录音、资料、标杆或照本企业已有员工创建员工、查创建进度 | [create-agent](references/create-agent.md) |
 | 改员工的开场白、话术或联系方式（含刚建好的员工）、补充材料、查看版本或撤销 | [adjust-agent](references/adjust-agent.md) |
 | 员工上岗、开工、休息、下岗培训、解雇，或问员工现在的状态 | [adjust-agent](references/adjust-agent.md) 的“员工状态” |
 | 上传线索、查看或暂停线索包 | [leads](references/leads.md) |
 | 登录、退出、换账号 | [account](references/account.md) |
 | 查余额、账户里还有多少钱 | [account](references/account.md) 的“查余额”：先分清企业账户余额还是个人助理余额 |
-| 个人助理还剩多少分钟、给个人助理充值、代拨提示分钟不够或欠费 | [personal-assistant](references/personal-assistant.md) 的“余额与充值” |
-| 个人助理退款、发票、订位记录和录音、订餐网站 | [personal-assistant](references/personal-assistant.md) 的“网站、记录、退款与发票” |
+| 个人助理的余额、充值、退款、发票、记录和网站 | [personal-assistant](references/personal-assistant.md)，按该助理的说明书 |
 | 安装、更新、排障、反馈客服 | [setup](references/setup.md) |
 
 员工可用操作以 `whobot agents show <agent>` 的 `actions` 为准。
