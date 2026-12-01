@@ -4,6 +4,21 @@
 
 一句话安装：把“请帮我安装呼波特的电话 Skill https://github.com/whobot-com/openclaw-whobot-skill”发给 WorkBuddy、Claude Code、Codex、OpenClaw、Cursor 等 Agent，它会自行安装，装好后新开对话。命令行安装：`npx skills add whobot-ai/skills --skill whobot-phonecall-skill -g -y`（需要 Node.js 22.20+；CLI 运行需要 Node.js 20+）。OpenClaw：`openclaw skills install @whobot/whobot-phonecall-skill`。Claude Code 插件市场：`/plugin marketplace add whobot-ai/skills` 后 `/plugin install whobot-skills@whobot-skills`。
 
+MCP 配置：不装 Skill 也能用。在 WorkBuddy、豆包、Claude Code 等客户端的 MCP 设置里粘贴下面的配置并保存，新建对话后按提示在浏览器里登录；本机不需要 Node.js 或 CLI，账号和数据与 Skill 是同一份。Claude Code 也可以运行 `claude mcp add --transport http whobot https://mcp.whobot.com/mcp`。
+
+```json
+{
+  "mcpServers": {
+    "whobot": {
+      "type": "streamableHttp",
+      "url": "https://mcp.whobot.com/mcp"
+    }
+  }
+}
+```
+
+最新版本信息：https://download.whobot.com/agent-skill/latest.json 。联系我们：AI Agent 和人都可以发邮件到 agentmail@whobot.com 。
+
 适用：客户回访、到店/试听/看房邀约、通知提醒、线索筛选与加微、电话销售、热线接听、满意度回访。不适用：只需要网站文字客服、聊天机器人或纯语音合成。
 
 ## 开始
