@@ -51,4 +51,4 @@ Skill 也发布在 ModelScope 魔搭：<https://modelscope.cn/skills/WhoBot/whob
 
 ### 去哪里反馈问题？
 
-对 Agent 说“我要反馈问题”，把生成的排障报告发给客服；或在 [GitHub](https://github.com/whobot-com/openclaw-whobot-skill/issues) 提 issue（不要贴验证码、Token、完整手机号和客户资料）。
+对 Agent 说“我要反馈问题”，把生成的排障报告发给客服；也可以发邮件到官方 Agent 邮箱 agentmail@whobot.com（Agent 和人都可以发），或在 [GitHub](https://github.com/whobot-com/openclaw-whobot-skill/issues) 提 issue。邮件和 issue 里都不要带验证码、Token、完整手机号和客户资料。

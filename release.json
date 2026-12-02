@@ -1,5 +1,5 @@
 {
-  "skillVersion": "2.1.7",
+  "skillVersion": "2.1.9",
   "protocol": 2,
   "cli": {
     "package": "@whobot/cli",
