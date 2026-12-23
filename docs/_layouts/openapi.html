@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign page_title = page.title | default: 'WhoBot（呼波特）OpenAPI' %}
+  <title>{{ page_title }} · WhoBot（呼波特）OpenAPI</title>
+  <meta name="description" content="呼波特企业 OpenAPI 参考文档">
+  <link rel="canonical" href="{{ site.canonical_base }}/openapi/{{ page.path | replace: 'openapi/', '' | replace: '.md', '.html' }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>
+    :root{--api-paper:#f6f9fe;--api-ink:#14233b;--api-muted:#66758a;--api-line:#e5ebf3;--api-blue:#3457d5;--api-blue-soft:#eef2ff;--api-card:#fff}
+    body{background:var(--api-paper);color:var(--api-ink)}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--api-line);box-shadow:0 1px 10px rgba(25,55,110,.05);backdrop-filter:blur(12px)}
+    .api-brand{color:#14233b!important}.api-brand .logo{color:#3457d5!important;background:#eef2ff!important}.api-badge{background:#eef2ff!important;color:#3457d5!important}
+    .toplinks a{color:#52637b!important}
+    .shell{max-width:1760px;width:100%;margin:0 auto;background:var(--api-paper);grid-template-columns:240px minmax(0,1fr)}
+    .content{max-width:none;min-width:0;margin:0;padding:30px 40px 88px}
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:32px;align-items:start;max-width:1240px;margin:0 auto}
+    .content-layout:has(.api-page-shell){display:block}
+    .page-toc{position:sticky;top:96px;min-width:0;color:var(--api-muted);font-size:12px;line-height:1.5}
+    .page-toc-title{margin:0 0 12px;color:var(--api-ink);font-weight:700;font-size:13px}
+    .page-toc a{display:block;padding:5px 0;color:var(--api-muted);text-decoration:none;border-left:1px solid transparent}
+    .page-toc a:hover,.page-toc a.active{color:var(--api-blue);border-left-color:var(--api-blue);padding-left:10px}
+    .page-toc a.toc-h3{padding-left:12px;font-size:11px}
+    .page-toc a.toc-h3:hover,.page-toc a.toc-h3.active{padding-left:22px}
+    .api-page-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:24px;align-items:start;max-width:none;margin:0}
+    .module-page-shell{max-width:944px;margin:0 auto;width:100%}
+    .nav-title{font-size:14px!important;font-weight:700!important;color:#162333!important;letter-spacing:0!important}
+    .sidebar a{font-size:14px}
+    .sidebar a.module-link{font-weight:650;color:#2f6f9f;background:#f3f6fb}
+    .api-note{margin:0 0 18px;padding:10px 12px;border-left:3px solid #d77739;background:#fff8ee;color:#566777;font-size:.9rem}
+    .api-page-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:24px;align-items:start;max-width:none}
+    .api-page-shell .doc,.module-page-shell .doc{min-width:0;max-width:none}
+    .api-page-shell .doc,.module-page-shell .doc{padding:38px 42px;background:var(--api-card);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 1px 2px rgba(15,30,61,.04),0 20px 48px rgba(41,83,150,.10)}
+    .doc h1{margin-top:0;font-size:36px;letter-spacing:-.035em;color:var(--api-ink)}
+    .doc h2{margin-top:42px;padding-bottom:10px;border-bottom:1px solid var(--api-line);font-size:22px;color:var(--api-ink)}
+    .doc h3{margin-top:28px;color:var(--api-ink);font-size:16px}
+    .doc p,.doc li{color:#34445b}
+    .doc a{color:var(--api-blue)}
+    .doc blockquote{margin:20px 0;padding:14px 16px;border-left:3px solid var(--api-blue);background:var(--api-blue-soft);color:#46566d}
+    .doc pre{border:1px solid #dfe7f3;border-radius:12px;background:#f7f9fc;color:#1c2b42;box-shadow:none}
+    .doc code{border-radius:4px;background:#eef2f7;color:#2d56ba;padding:1px 4px}
+    .doc pre code{background:transparent;color:inherit;padding:0}
+    .doc-footer{max-width:944px;margin:24px auto 0;color:#7a8798;font-size:12px}
+    .doc-footer a{color:#5268c8}
+    .api-page-shell .doc table,.module-page-shell .doc table{display:table;table-layout:fixed;width:100%;max-width:100%}
+    .api-page-shell .doc th:first-child,.api-page-shell .doc td:first-child{white-space:nowrap;width:18%}
+    .api-page-shell .doc th:nth-child(2),.api-page-shell .doc td:nth-child(2){width:16%}
+    .api-page-shell .doc th:nth-child(3),.api-page-shell .doc td:nth-child(3){width:12%}
+    .api-page-shell .doc th,.api-page-shell .doc td{min-width:0;word-break:break-word;overflow-wrap:anywhere}
+    .field-list{margin:14px 0 30px;border-top:1px solid #d9e1e9}
+    .field-row{padding:16px 0 18px;border-bottom:1px solid #d9e1e9}
+    .field-meta{display:flex;align-items:baseline;gap:12px;min-width:0}
+    .field-name{color:#102943;font-weight:700;min-width:0;overflow-wrap:anywhere}
+    .field-name code{padding:0;background:none;color:inherit;font:700 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .field-type{color:#687788;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .field-required{padding:2px 6px;border-radius:3px;color:#87501f;background:#fff1df;font-size:11px;line-height:1.4}
+    .field-description{margin-top:7px;color:#536273;max-width:780px;white-space:pre-wrap;overflow-wrap:anywhere}
+    .field-description code{padding:1px 4px;background:#eef3f1;color:#2f6f9f;font-size:.9em}
+    .data-list{margin:14px 0 30px;border-top:1px solid #d9e1e9}
+    .data-empty{margin:14px 0 30px;padding:14px 0;color:#687788;border-top:1px solid #d9e1e9;border-bottom:1px solid #d9e1e9}
+    .data-row{display:grid;grid-template-columns:minmax(120px,.24fr) minmax(0,1fr);gap:20px;padding:16px 0 18px;border-bottom:1px solid #d9e1e9}
+    .data-key{color:#102943;font-weight:700;min-width:0;overflow-wrap:anywhere}
+    .data-key code{padding:0;background:none;color:inherit;font:700 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+    .data-details{display:grid;gap:9px;min-width:0}
+    .data-detail{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;min-width:0}
+    .data-label{color:#687788;font-size:12px;line-height:1.6;white-space:nowrap}
+    .data-value{color:#536273;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    .data-value code{padding:1px 4px;background:#eef3f1;color:#2f6f9f;font-size:.9em}
+    .api-rail{position:sticky;top:78px;min-width:0;margin:0;padding:16px;border:1px solid #d9e1e9;border-radius:12px;background:#102943;color:#deeceb;box-shadow:0 12px 28px rgba(16,41,67,.12)}
+    .api-rail .method{display:inline-block;padding:3px 6px;color:#102943;background:#efb36e;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .api-rail .path{display:block;margin-top:8px;color:#c7dce0;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+    .api-rail .label{margin-top:17px;color:#9cb5c0;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+    .api-rail pre{max-height:300px;min-width:0;margin:7px 0 0;padding:12px;overflow:auto;color:#deeceb;background:#0c2135;border:1px solid #294a61;border-radius:8px;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+    @media(max-width:1760px){.shell{max-width:none}.content{padding-right:32px}.content-layout{grid-template-columns:minmax(0,1fr) 176px;gap:28px}}
+    @media(max-width:1180px){.shell{grid-template-columns:220px minmax(0,1fr)}.content{padding:24px 24px 64px}.api-page-shell{grid-template-columns:minmax(0,1fr) 360px;gap:20px}}
+    @media(max-width:980px){.content-layout{display:block}.page-toc{display:none}.api-page-shell{display:block}.api-rail{position:static;margin-top:24px}.data-row{display:block}.data-details{margin-top:8px}.api-page-shell .doc,.module-page-shell .doc{padding:28px;border-radius:18px}}
+    @media(max-width:900px){.shell{display:block}.sidebar{position:fixed;width:280px}.content{padding:24px 20px 64px}}
+    @media(max-width:640px){.content{padding:16px 12px 48px}.api-page-shell .doc,.module-page-shell .doc{padding:22px 18px;border-radius:14px}.doc h1{font-size:30px}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand api-brand" href="{{ '/openapi/' | relative_url }}"><span class="logo" aria-hidden="true">W</span><span>WhoBot（呼波特）OpenAPI</span></a>
+  <span class="badge api-badge">HTTP API · v1</span>
+  <nav class="toplinks" aria-label="外部链接">
+    <a href="{{ '/openapi/' | relative_url }}">开发者首页</a>
+    <a href="https://www.whobot.com">官网</a>
+    <a href="https://github.com/whobot-com/openclaw-whobot-skill">GitHub</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside id="sidebar" class="sidebar" aria-label="OpenAPI 文档目录">
+    {% for group in site.data.openapi_nav %}
+    <div class="nav-group">
+      <p class="nav-title">{{ group.section }}</p>
+      <ul>
+        {% for p in group.pages %}
+        {% assign href = p.path | replace: '.md', '.html' | prepend: '/' %}
+        {% if href == '/openapi/index.html' %}{% assign href = '/openapi/' %}{% endif %}
+        <li><a class="{% if p.path contains '/index.md' %}module-link{% endif %}" href="{{ href | relative_url }}"{% if page.path == p.path %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </aside>
+  <main id="main" class="content">
+    <div class="content-layout">
+      <div class="{% if page.api_method %}api-page-shell{% else %}module-page-shell{% endif %}">
+        <article class="doc">
+          <p class="api-note">本专区只包含企业 HTTP OpenAPI。文档可匿名阅读不代表 API 可匿名调用；需要受保护能力时，请先完成手机号短信授权。</p>
+          {{ content }}
+        </article>
+        {% if page.api_method %}
+        <aside class="api-rail" aria-label="接口摘要">
+          <span class="method">{{ page.api_method }}</span>
+          <span class="path">{{ page.api_path }}</span>
+          {% if page.api_summary != empty %}<div class="label">接口说明</div><div>{{ page.api_summary }}</div>{% endif %}
+          {% if page.api_request != empty %}<div class="label">请求示例</div><pre>{{ page.api_request | escape }}</pre>{% endif %}
+          {% if page.api_response != empty %}<div class="label">响应示例</div><pre>{{ page.api_response | escape }}</pre>{% endif %}
+        </aside>
+        {% endif %}
+      </div>
+      {% unless page.api_method %}
+      <aside class="page-toc" data-page-toc aria-label="本页目录">
+        <p class="page-toc-title">本页目录</p>
+      </aside>
+      {% endunless %}
+    </div>
+    <footer class="doc-footer">
+      <a href="https://github.com/whobot-com/openclaw-whobot-skill/tree/main/docs/openapi">在 GitHub 上查看 OpenAPI 文档</a>
+      <span>契约源：whobot-agent-server 的公开 OpenAPI profile</span>
+    </footer>
+  </main>
+</div>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script>
+  (() => {
+    const toc = document.querySelector('[data-page-toc]');
+    const article = document.querySelector('.doc');
+    if (!toc || !article) return;
+    const headings = [...article.querySelectorAll('h2, h3')];
+    if (!headings.length) { toc.remove(); return; }
+    headings.forEach((heading, index) => {
+      const id = `section-${index + 1}`;
+      heading.id = id;
+      const link = document.createElement('a');
+      link.href = `#${id}`;
+      link.textContent = heading.textContent.trim();
+      link.className = heading.tagName === 'H3' ? 'toc-h3' : 'toc-h2';
+      toc.appendChild(link);
+    });
+    const links = [...toc.querySelectorAll('a')];
+    const update = () => {
+      let active = links[0];
+      for (const link of links) {
+        const target = document.getElementById(link.hash.slice(1));
+        if (target && target.getBoundingClientRect().top <= 140) active = link;
+      }
+      links.forEach((link) => link.classList.toggle('active', link === active));
+    };
+    document.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+</script>
+</body>
+</html>

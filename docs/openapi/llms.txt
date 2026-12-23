@@ -1,0 +1,142 @@
+# WhoBot（呼波特）OpenAPI
+
+> 下面的接口分组与官网 OpenAPI 页面目录保持一致。
+
+## 开始
+
+- [OpenAPI 概览](https://www.whobot.com/skills/docs/openapi/)
+- [身份与调用边界](https://www.whobot.com/skills/docs/openapi/authentication.html)
+
+## 手机号短信授权
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/auth-phone/index.html)
+- [发起手机号授权](https://www.whobot.com/skills/docs/openapi/auth-phone/startphoneauthorization.html)
+- [发送登录验证码](https://www.whobot.com/skills/docs/openapi/auth-phone/sendphoneauthorizationsms.html)
+- [校验登录验证码](https://www.whobot.com/skills/docs/openapi/auth-phone/verifyphoneauthorizationsms.html)
+- [换取访问令牌](https://www.whobot.com/skills/docs/openapi/auth-phone/exchangephoneauthorizationtoken.html)
+- [刷新访问令牌](https://www.whobot.com/skills/docs/openapi/auth-phone/refreshphoneauthorizationtoken.html)
+- [退出授权](https://www.whobot.com/skills/docs/openapi/auth-phone/revokephoneauthorizationtoken.html)
+
+## 会话与账户
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/session/index.html)
+- [查询账户余额](https://www.whobot.com/skills/docs/openapi/session/getaccountbalance.html)
+- [查询客服联系方式](https://www.whobot.com/skills/docs/openapi/session/getsupportcontact.html)
+- [查询可切换的企业](https://www.whobot.com/skills/docs/openapi/session/listenterprises.html)
+- [切换当前企业](https://www.whobot.com/skills/docs/openapi/session/switchenterprise.html)
+
+## 账户与能力
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/me/index.html)
+- [查询当前账户](https://www.whobot.com/skills/docs/openapi/me/getcurrentaccount.html)
+
+## 电话试拨
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/phone-trial/index.html)
+- [预览电话试拨](https://www.whobot.com/skills/docs/openapi/phone-trial/previewphonetrial.html)
+- [提交电话试拨](https://www.whobot.com/skills/docs/openapi/phone-trial/createphonetrial.html)
+- [验证并拨号](https://www.whobot.com/skills/docs/openapi/phone-trial/verifyphonetrial.html)
+- [查询通话结果](https://www.whobot.com/skills/docs/openapi/phone-trial/getphonecall.html)
+
+## 网页通话
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/web-call/index.html)
+- [预览网页通话](https://www.whobot.com/skills/docs/openapi/web-call/previewwebcall.html)
+- [提交网页通话](https://www.whobot.com/skills/docs/openapi/web-call/createwebcall.html)
+- [查询当前网页通话](https://www.whobot.com/skills/docs/openapi/web-call/getwebcallcurrent.html)
+- [取消当前网页通话](https://www.whobot.com/skills/docs/openapi/web-call/deletewebcallcurrent.html)
+- [查询指定网页通话](https://www.whobot.com/skills/docs/openapi/web-call/getwebcall.html)
+
+## 创建数字员工：草稿与材料
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/staff-create/index.html)
+- [查询创建能力](https://www.whobot.com/skills/docs/openapi/staff-create/getstaffcapabilities.html)
+- [检查标杆能否用于创建](https://www.whobot.com/skills/docs/openapi/staff-create/checkstaffbenchmark.html)
+- [检查参考员工能否用于创建](https://www.whobot.com/skills/docs/openapi/staff-create/checkstaffreference.html)
+- [创建草稿](https://www.whobot.com/skills/docs/openapi/staff-create/createstaffworkspace.html)
+- [查询草稿列表](https://www.whobot.com/skills/docs/openapi/staff-create/liststaffworkspaces.html)
+- [查询当前草稿](https://www.whobot.com/skills/docs/openapi/staff-create/getcurrentstaffworkspace.html)
+- [查询草稿详情](https://www.whobot.com/skills/docs/openapi/staff-create/getstaffworkspace.html)
+- [登记材料](https://www.whobot.com/skills/docs/openapi/staff-create/createstaffmaterial.html)
+- [完成材料上传](https://www.whobot.com/skills/docs/openapi/staff-create/completestaffmaterial.html)
+- [查询材料](https://www.whobot.com/skills/docs/openapi/staff-create/getstaffmaterial.html)
+- [重试材料处理](https://www.whobot.com/skills/docs/openapi/staff-create/retrystaffmaterial.html)
+
+## 创建数字员工：提交与雇佣
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/staff-submit/index.html)
+- [保存草稿内容](https://www.whobot.com/skills/docs/openapi/staff-submit/savestaffdraft.html)
+- [预览创建](https://www.whobot.com/skills/docs/openapi/staff-submit/preparestaffcreation.html)
+- [提交创建](https://www.whobot.com/skills/docs/openapi/staff-submit/confirmstaffcreation.html)
+- [找回创建进度](https://www.whobot.com/skills/docs/openapi/staff-submit/recoverstaffcreation.html)
+- [预览雇佣](https://www.whobot.com/skills/docs/openapi/staff-submit/previewstaffhire.html)
+- [提交雇佣](https://www.whobot.com/skills/docs/openapi/staff-submit/confirmstaffhire.html)
+
+## 创建数字员工：录音方式
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/staff-create-recording/index.html)
+- [登记录音](https://www.whobot.com/skills/docs/openapi/staff-create-recording/createstaffupload.html)
+- [完成录音上传](https://www.whobot.com/skills/docs/openapi/staff-create-recording/completestaffupload.html)
+- [预览创建（录音）](https://www.whobot.com/skills/docs/openapi/staff-create-recording/preparestaffrun.html)
+- [提交创建（录音）](https://www.whobot.com/skills/docs/openapi/staff-create-recording/createstaffrun.html)
+
+## 上岗状态与版本
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/employee/index.html)
+- [查询上岗状态](https://www.whobot.com/skills/docs/openapi/employee/getemployeestatus.html)
+- [预览上岗状态变更](https://www.whobot.com/skills/docs/openapi/employee/previewemployeestatus.html)
+- [提交上岗状态变更](https://www.whobot.com/skills/docs/openapi/employee/confirmemployeestatus.html)
+- [查询版本列表](https://www.whobot.com/skills/docs/openapi/employee/getstaffversions.html)
+- [预览版本回退](https://www.whobot.com/skills/docs/openapi/employee/previewstaffrevert.html)
+- [提交版本回退](https://www.whobot.com/skills/docs/openapi/employee/confirmstaffrevert.html)
+
+## 调优
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/tune/index.html)
+- [登记调优材料](https://www.whobot.com/skills/docs/openapi/tune/registertunematerial.html)
+- [完成调优材料上传](https://www.whobot.com/skills/docs/openapi/tune/completetunematerial.html)
+- [查询调优材料](https://www.whobot.com/skills/docs/openapi/tune/gettunematerial.html)
+- [重试调优材料处理](https://www.whobot.com/skills/docs/openapi/tune/retrytunematerial.html)
+- [预览调优](https://www.whobot.com/skills/docs/openapi/tune/previewstafftune.html)
+- [提交调优](https://www.whobot.com/skills/docs/openapi/tune/confirmstafftune.html)
+
+## 线索与线索包
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/leads/index.html)
+- [下载线索模板](https://www.whobot.com/skills/docs/openapi/leads/getagentleadtemplate.html)
+- [上传线索](https://www.whobot.com/skills/docs/openapi/leads/submitagentleadupload.html)
+- [查询线索包列表](https://www.whobot.com/skills/docs/openapi/leads/listownedpackages.html)
+- [查询线索包详情](https://www.whobot.com/skills/docs/openapi/leads/getownedpackage.html)
+- [预览线索包启停](https://www.whobot.com/skills/docs/openapi/leads/previewownedpackage.html)
+- [提交线索包启停](https://www.whobot.com/skills/docs/openapi/leads/confirmownedpackage.html)
+- [查询上传线索包状态](https://www.whobot.com/skills/docs/openapi/leads/getuploadpackagestatus.html)
+- [登记线索包完成通知](https://www.whobot.com/skills/docs/openapi/leads/watchuploadpackage.html)
+- [查询线索包完成通知](https://www.whobot.com/skills/docs/openapi/leads/listpackagenotices.html)
+- [确认线索包完成通知](https://www.whobot.com/skills/docs/openapi/leads/ackpackagenotice.html)
+
+## 个人助理
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/assistant/index.html)
+- [查询个人助理列表](https://www.whobot.com/skills/docs/openapi/assistant/listassistants.html)
+- [查询个人助理详情](https://www.whobot.com/skills/docs/openapi/assistant/getassistant.html)
+- [调用个人助理工具](https://www.whobot.com/skills/docs/openapi/assistant/callassistanttool.html)
+- [查询个人助理余额](https://www.whobot.com/skills/docs/openapi/assistant/getassistantwallet.html)
+- [创建充值订单](https://www.whobot.com/skills/docs/openapi/assistant/createassistantrechargeorder.html)
+- [查询充值订单](https://www.whobot.com/skills/docs/openapi/assistant/getassistantrechargeorder.html)
+
+## 操作进度
+
+- [模块概览](https://www.whobot.com/skills/docs/openapi/operations/index.html)
+- [查询操作列表](https://www.whobot.com/skills/docs/openapi/operations/listoperations.html)
+- [查询操作详情](https://www.whobot.com/skills/docs/openapi/operations/getoperation.html)
+- [预览重试](https://www.whobot.com/skills/docs/openapi/operations/previewoperationretry.html)
+- [提交重试](https://www.whobot.com/skills/docs/openapi/operations/retryoperation.html)
+
+## Agent 可读
+
+- [Auth API JSON](https://www.whobot.com/skills/docs/openapi/generated/auth.openapi.json)
+- [Auth API YAML](https://www.whobot.com/skills/docs/openapi/generated/auth.openapi.yaml)
+- [Capability API JSON](https://www.whobot.com/skills/docs/openapi/generated/capability.openapi.json)
+- [Capability API YAML](https://www.whobot.com/skills/docs/openapi/generated/capability.openapi.yaml)
+
+> 机器可读文件与官网 OpenAPI 页面使用同一份公开契约。

@@ -13,3 +13,4 @@ jobs:
         with:
           node-version: 22
       - run: node docs/scripts/build-llms.mjs --check
+      - run: node docs/scripts/build-openapi-llms.mjs --check

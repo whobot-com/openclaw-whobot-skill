@@ -1,0 +1,371 @@
+components:
+    headers: {}
+    parameters:
+        PhoneAuthorizationSessionID:
+            description: Opaque phone authorization session reference.
+            in: path
+            name: sessionId
+            required: true
+            schema:
+                pattern: ^pas_[0-9A-Fa-f]{64}$
+                type: string
+        RequestID:
+            description: Product request correlation id. Never copied from traceparent.
+            in: header
+            name: X-Request-ID
+            required: false
+            schema:
+                pattern: ^req_[0-9A-Fa-f]{32,}$
+                type: string
+    responses:
+        CanonicalFailure:
+            content:
+                application/json:
+                    examples:
+                        internal:
+                            value:
+                                error:
+                                    code: INTERNAL
+                                    message: 内部错误
+                                    retryable: false
+                                meta:
+                                    apiVersion: v1
+                                    protocolVersion: 1
+                                    requestId: req_0123456789abcdef0123456789abcdef
+                                ok: false
+                        invalidArgument:
+                            value:
+                                error:
+                                    code: INVALID_ARGUMENT
+                                    message: 请求参数不合法
+                                    retryable: false
+                                meta:
+                                    apiVersion: v1
+                                    protocolVersion: 1
+                                    requestId: req_0123456789abcdef0123456789abcdef
+                                ok: false
+                    schema:
+                        $ref: '#/components/schemas/FailureEnvelope'
+            description: Canonical failure envelope
+        RateLimited:
+            content:
+                application/json:
+                    examples:
+                        rateLimited:
+                            value:
+                                error:
+                                    code: RATE_LIMITED
+                                    message: 请求过于频繁
+                                    retryable: true
+                                meta:
+                                    apiVersion: v1
+                                    protocolVersion: 1
+                                    requestId: req_0123456789abcdef0123456789abcdef
+                                ok: false
+                    schema:
+                        $ref: '#/components/schemas/FailureEnvelope'
+            description: Rate limited
+            headers:
+                Retry-After:
+                    $ref: '#/components/headers/RetryAfter'
+    schemas:
+        OAuthTokenResponse:
+            properties:
+                access_token:
+                    description: 调用企业 API 时使用的访问令牌。
+                    type: string
+                    writeOnly: true
+                expires_in:
+                    description: 访问令牌的有效秒数。
+                    minimum: 1
+                    type: integer
+                id_token:
+                    description: OpenID 身份令牌，当前业务客户端不使用。
+                    type: string
+                    writeOnly: true
+                refresh_token:
+                    description: 用于刷新访问令牌的刷新令牌。
+                    type: string
+                    writeOnly: true
+                scope:
+                    description: 实际授予的授权范围，使用空格分隔。
+                    type: string
+                token_type:
+                    description: 令牌类型，固定为 bearer。
+                    enum:
+                        - bearer
+                    type: string
+            required:
+                - access_token
+                - token_type
+                - expires_in
+            type: object
+        PhoneAuthorizationRefreshRequest:
+            additionalProperties: false
+            properties:
+                refreshToken:
+                    type: string
+                    writeOnly: true
+            required:
+                - refreshToken
+            type: object
+        PhoneAuthorizationRevokeRequest:
+            additionalProperties: false
+            properties:
+                token:
+                    type: string
+                    writeOnly: true
+                tokenTypeHint:
+                    enum:
+                        - access_token
+                        - refresh_token
+                    type: string
+            required:
+                - token
+            type: object
+        PhoneAuthorizationSession:
+            additionalProperties: false
+            properties:
+                expiresIn:
+                    minimum: 1
+                    type: integer
+                sessionId:
+                    pattern: ^pas_[0-9A-Fa-f]{64}$
+                    type: string
+            required:
+                - sessionId
+                - expiresIn
+            type: object
+        PhoneAuthorizationSmsRequest:
+            additionalProperties: false
+            properties:
+                phone:
+                    maxLength: 20
+                    minLength: 8
+                    pattern: ^[0-9+][0-9]{7,19}$
+                    type: string
+            required:
+                - phone
+            type: object
+        PhoneAuthorizationSmsResult:
+            additionalProperties: false
+            properties:
+                expiresIn:
+                    minimum: 1
+                    type: integer
+                status:
+                    enum:
+                        - sent
+                    type: string
+            required:
+                - status
+                - expiresIn
+            type: object
+        PhoneAuthorizationStartRequest:
+            additionalProperties: false
+            properties:
+                space:
+                    $ref: '#/components/schemas/Space'
+                    description: Optional target space. Omit for enterprise access.
+            type: object
+        PhoneAuthorizationTokenRequest:
+            additionalProperties: false
+            properties:
+                sessionId:
+                    pattern: ^pas_[0-9A-Fa-f]{64}$
+                    type: string
+            required:
+                - sessionId
+            type: object
+        PhoneAuthorizationVerifyRequest:
+            additionalProperties: false
+            properties:
+                code:
+                    maxLength: 8
+                    minLength: 4
+                    pattern: ^[0-9]{4,8}$
+                    type: string
+                    writeOnly: true
+            required:
+                - code
+            type: object
+        PhoneAuthorizationVerifyResult:
+            additionalProperties: false
+            properties:
+                status:
+                    enum:
+                        - accepted
+                    type: string
+            required:
+                - status
+            type: object
+        Space:
+            description: ""
+            enum:
+                - enterprise
+                - personal
+            type: string
+    securitySchemes: {}
+info:
+    description: WhoBot enterprise HTTP API. Authenticate with the existing user login flow and follow each operation's authorization and confirmation requirements.
+    title: WhoBot（呼波特）OpenAPI - auth
+    version: v1
+openapi: 3.1.0
+paths:
+    /api/v1/auth/phone/sessions:
+        post:
+            description: Start a customer-facing phone authorization session. The server keeps device and client details private.
+            operationId: startPhoneAuthorization
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationStartRequest'
+                required: false
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PhoneAuthorizationSession'
+                    description: Authorization session created.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Start phone SMS authorization
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+    /api/v1/auth/phone/sessions/{sessionId}/sms:
+        post:
+            description: ""
+            operationId: sendPhoneAuthorizationSms
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - $ref: '#/components/parameters/PhoneAuthorizationSessionID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationSmsRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PhoneAuthorizationSmsResult'
+                    description: SMS accepted.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Send phone authorization SMS
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+    /api/v1/auth/phone/sessions/{sessionId}/verify:
+        post:
+            description: ""
+            operationId: verifyPhoneAuthorizationSms
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - $ref: '#/components/parameters/PhoneAuthorizationSessionID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationVerifyRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PhoneAuthorizationVerifyResult'
+                    description: SMS accepted for this authorization session.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Verify phone authorization SMS
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+    /api/v1/auth/phone/tokens:
+        post:
+            description: ""
+            operationId: exchangePhoneAuthorizationToken
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationTokenRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OAuthTokenResponse'
+                    description: OAuth access and refresh tokens.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Exchange a phone authorization session for tokens
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+    /api/v1/auth/phone/tokens/refresh:
+        post:
+            description: ""
+            operationId: refreshPhoneAuthorizationToken
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationRefreshRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OAuthTokenResponse'
+                    description: Rotated OAuth access and refresh tokens.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Refresh a customer access token
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+    /api/v1/auth/phone/tokens/revoke:
+        post:
+            description: ""
+            operationId: revokePhoneAuthorizationToken
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/PhoneAuthorizationRevokeRequest'
+                required: true
+            responses:
+                "204":
+                    description: Token revoked or already inactive.
+                default:
+                    $ref: '#/components/responses/CanonicalFailure'
+            security: []
+            summary: Revoke a customer access or refresh token
+            tags:
+                - 手机号短信授权
+            x-whobot-source: openapi
+servers:
+    - description: WhoBot Auth API
+      url: https://phonecall.whoagent.cn
