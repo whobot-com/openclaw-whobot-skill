@@ -34,7 +34,7 @@ description: 呼波特（WhoBot）AI 电话数字员工 Skill：在 Claude Code�
   <li><a href="install/"><strong>选择你的平台</strong><span>WorkBuddy、Claude Code、Codex、OpenClaw、Cursor 等平台说明。</span></a></li>
   <li><a href="guide/find-benchmark.html"><strong>使用指南</strong><span>找标杆、体验、创建、调优、外呼，每一步会发生什么。</span></a></li>
   <li><a href="reference/protocol.html"><strong>工作原理</strong><span>Skill 如何驱动 CLI，协议 v2 的动作与确认机制。</span></a></li>
-  <li><a href="openapi/"><strong>企业 OpenAPI</strong><span>直接把呼波特 HTTP API 接入 CRM 和企业业务系统。</span></a></li>
+  <li><a href="openapi/"><strong>OpenAPI</strong><span>直接把呼波特 HTTP API 接入 CRM 和业务系统。</span></a></li>
 </ul>
 
 ## 一句话安装

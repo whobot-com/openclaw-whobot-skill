@@ -398,6 +398,260 @@ components:
                         $ref: '#/components/schemas/FailureEnvelope'
             description: CALL_NOT_ACTIVE
     schemas:
+        AgentAction:
+            additionalProperties: false
+            properties:
+                cost:
+                    enum:
+                        - free
+                        - paid
+                    type: string
+                name:
+                    type: string
+            required:
+                - name
+                - cost
+            type: object
+        AgentEnvelope:
+            properties:
+                data:
+                    $ref: '#/components/schemas/AgentResource'
+                meta:
+                    $ref: '#/components/schemas/ProtocolMeta'
+                ok:
+                    enum:
+                        - true
+                    type: boolean
+            required:
+                - ok
+                - data
+                - meta
+            type: object
+        AgentLeadField:
+            additionalProperties: false
+            properties:
+                attrType:
+                    description: 'Field value type: string, int or date.'
+                    type: string
+                defValue:
+                    description: Default value applied when the field is left empty.
+                    type: string
+                description: ""
+                enumValues:
+                    description: Allowed values when isEnum is true.
+                    items:
+                        type: string
+                    type: array
+                isEnum:
+                    type: boolean
+                isRequired:
+                    type: boolean
+                showText:
+                    type: string
+                useField:
+                    description: ""
+                    type: string
+            required:
+                - useField
+                - showText
+                - description
+                - attrType
+                - isRequired
+                - isEnum
+            type: object
+        AgentListEnvelope:
+            properties:
+                data:
+                    properties:
+                        facets:
+                            description: Present when the whole benchmark catalog was read (need given).
+                            properties:
+                                industries:
+                                    description: Benchmark counts by industry, most first.
+                                    items:
+                                        properties:
+                                            count:
+                                                type: integer
+                                            name:
+                                                type: string
+                                        required:
+                                            - name
+                                            - count
+                                        type: object
+                                    type: array
+                            type: object
+                        hasMore:
+                            type: boolean
+                        items:
+                            items:
+                                $ref: '#/components/schemas/AgentResource'
+                            type: array
+                        page:
+                            type: integer
+                        pageSize:
+                            type: integer
+                        total:
+                            type: integer
+                    required:
+                        - items
+                        - page
+                        - pageSize
+                        - total
+                        - hasMore
+                    type: object
+                meta:
+                    $ref: '#/components/schemas/ProtocolMeta'
+                ok:
+                    enum:
+                        - true
+                    type: boolean
+            required:
+                - ok
+                - data
+                - meta
+            type: object
+        AgentMedia:
+            additionalProperties: false
+            description: Public benchmark media (https only). Lists carry covers and videos; detail adds demo recordings with timed lines.
+            properties:
+                covers:
+                    items:
+                        type: string
+                    type: array
+                scenes:
+                    items:
+                        additionalProperties: false
+                        properties:
+                            audioUrl:
+                                type: string
+                            description: ""
+                            duration:
+                                description: Seconds.
+                                type: integer
+                            lines:
+                                items:
+                                    additionalProperties: false
+                                    properties:
+                                        end:
+                                            description: Seconds; -1 when unknown.
+                                            type: integer
+                                        role:
+                                            enum:
+                                                - agent
+                                                - user
+                                            type: string
+                                        start:
+                                            description: Seconds; -1 when unknown.
+                                            type: integer
+                                        text:
+                                            type: string
+                                    required:
+                                        - role
+                                        - text
+                                        - start
+                                        - end
+                                    type: object
+                                type: array
+                            name:
+                                type: string
+                        required:
+                            - audioUrl
+                        type: object
+                    type: array
+                videos:
+                    items:
+                        type: string
+                    type: array
+            type: object
+        AgentResource:
+            additionalProperties: false
+            properties:
+                actions:
+                    items:
+                        $ref: '#/components/schemas/AgentAction'
+                    type: array
+                agent:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                brief:
+                    type: string
+                callCount:
+                    description: Public trial-call count of a benchmark.
+                    format: int64
+                    type: integer
+                callType:
+                    type: string
+                experiencePhone:
+                    description: Public inbound benchmark experience number; display in full for manual dialing.
+                    type: string
+                guide:
+                    description: Personal assistant detail only. The operator-written flow guide (说明书) for the host to follow while collecting what the assistant needs; trusted server text.
+                    type: string
+                industry:
+                    type: string
+                kind:
+                    enum:
+                        - benchmark
+                        - mine
+                    type: string
+                leadFields:
+                    items:
+                        $ref: '#/components/schemas/AgentLeadField'
+                    type: array
+                media:
+                    $ref: '#/components/schemas/AgentMedia'
+                name:
+                    type: string
+                scene:
+                    type: string
+                status:
+                    type: string
+                support:
+                    $ref: '#/components/schemas/AgentSupport'
+                trialAttributes:
+                    description: Business attributes to confirm with the user before a web or phone trial.
+                    items:
+                        $ref: '#/components/schemas/AgentTrialAttribute'
+                    type: array
+            required:
+                - agent
+                - kind
+                - name
+                - callType
+                - status
+                - actions
+                - support
+            type: object
+        AgentSupport:
+            additionalProperties: false
+            properties:
+                agentId:
+                    type: string
+            required:
+                - agentId
+            type: object
+        AgentTrialAttribute:
+            additionalProperties: false
+            properties:
+                default:
+                    description: Suggested value; the user may change it.
+                    type: string
+                description: ""
+                label:
+                    description: Display name to ask the user with.
+                    type: string
+                name:
+                    description: Attribute key sent with a trial call.
+                    type: string
+                options:
+                    description: The only values the platform accepts (an enum attribute); absent when any value is accepted.
+                    items:
+                        type: string
+                    type: array
+            required:
+                - name
+                - label
+            type: object
         ApiVersion:
             enum:
                 - v1
@@ -925,6 +1179,227 @@ components:
                 - id
                 - name
             type: object
+        EmployeeBusinessVariable:
+            additionalProperties: false
+            properties:
+                default:
+                    type: string
+                    x-untrusted: true
+                field:
+                    type: string
+                inScript:
+                    type: boolean
+                label:
+                    type: string
+                    x-untrusted: true
+                used:
+                    items:
+                        type: string
+                    type: array
+            required:
+                - field
+                - label
+                - inScript
+            type: object
+        EmployeeVariablesEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVariablesOutcomeEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVariablesPreviewEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVariablesSaveRequest:
+            additionalProperties: false
+            properties:
+                variables:
+                    items:
+                        $ref: '#/components/schemas/EmployeeBusinessVariable'
+                    maxItems: 30
+                    type: array
+            required:
+                - variables
+            type: object
+        EmployeeVoiceChangeRequest:
+            additionalProperties: false
+            properties:
+                conversationId:
+                    maxLength: 128
+                    type: string
+                speed:
+                    maxLength: 32
+                    type: string
+                voice:
+                    maxLength: 64
+                    type: string
+            type: object
+        EmployeeVoiceCurrent:
+            additionalProperties: false
+            properties:
+                alias:
+                    type: string
+                speed:
+                    type: string
+                speedLabel:
+                    type: string
+                voice:
+                    type: string
+            required:
+                - voice
+                - alias
+                - speed
+                - speedLabel
+            type: object
+        EmployeeVoiceList:
+            additionalProperties: false
+            properties:
+                canChange:
+                    type: boolean
+                canPreview:
+                    type: boolean
+                current:
+                    $ref: '#/components/schemas/EmployeeVoiceCurrent'
+                employeeId:
+                    type: string
+                name:
+                    type: string
+                    x-untrusted: true
+                reason:
+                    type: string
+                    x-untrusted: true
+                speeds:
+                    items:
+                        $ref: '#/components/schemas/EmployeeVoiceSpeed'
+                    type: array
+                voices:
+                    items:
+                        $ref: '#/components/schemas/EmployeeVoiceOption'
+                    type: array
+            required:
+                - employeeId
+                - name
+                - canChange
+                - canPreview
+                - current
+                - speeds
+                - voices
+            type: object
+        EmployeeVoiceListEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        $ref: '#/components/schemas/EmployeeVoiceList'
+                  required:
+                    - data
+                  type: object
+        EmployeeVoiceOption:
+            additionalProperties: false
+            properties:
+                alias:
+                    type: string
+                category:
+                    type: string
+                current:
+                    type: boolean
+                description: ""
+                gender:
+                    type: string
+                name:
+                    type: string
+                sampleUrl:
+                    format: uri
+                    type: string
+                speeds:
+                    items:
+                        $ref: '#/components/schemas/EmployeeVoiceSpeed'
+                    type: array
+            required:
+                - alias
+                - name
+                - gender
+                - category
+                - description
+                - sampleUrl
+                - speeds
+                - current
+            type: object
+        EmployeeVoiceOutcomeEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVoicePreviewEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVoiceSampleEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        additionalProperties: true
+                        type: object
+                  required:
+                    - data
+                  type: object
+        EmployeeVoiceSampleRequest:
+            additionalProperties: false
+            properties:
+                conversationId:
+                    maxLength: 128
+                    type: string
+                speed:
+                    maxLength: 32
+                    type: string
+                voice:
+                    maxLength: 64
+                    type: string
+            type: object
+        EmployeeVoiceSpeed:
+            additionalProperties: false
+            properties:
+                label:
+                    type: string
+                level:
+                    type: string
+            required:
+                - level
+                - label
+            type: object
         Enterprise:
             additionalProperties: false
             properties:
@@ -1173,7 +1648,17 @@ components:
                     format: int64
                     nullable: true
                     type: integer
+                callClueCount:
+                    description: Distinct leads that have been called, deduplicated by clue ID.
+                    format: int64
+                    nullable: true
+                    type: integer
                 calledCount:
+                    format: int64
+                    nullable: true
+                    type: integer
+                clueConnectCount:
+                    description: Distinct leads that were connected, deduplicated by clue ID.
                     format: int64
                     nullable: true
                     type: integer
@@ -1249,6 +1734,8 @@ components:
                 - progressPercent
                 - calledCount
                 - answerCount
+                - callClueCount
+                - clueConnectCount
                 - intentCount
                 - trunkFee
                 - computerFee
@@ -1331,6 +1818,37 @@ components:
                 - properties:
                     data:
                         $ref: '#/components/schemas/OwnedPackage'
+                  required:
+                    - data
+                  type: object
+        OwnedPackageExport:
+            additionalProperties: false
+            properties:
+                downloadUrl:
+                    format: uri
+                    type: string
+                format:
+                    enum:
+                        - csv
+                    type: string
+                packageRef:
+                    type: string
+                state:
+                    enum:
+                        - completed
+                    type: string
+            required:
+                - packageRef
+                - downloadUrl
+                - format
+                - state
+            type: object
+        OwnedPackageExportEnvelope:
+            allOf:
+                - $ref: '#/components/schemas/SuccessEnvelope'
+                - properties:
+                    data:
+                        $ref: '#/components/schemas/OwnedPackageExport'
                   required:
                     - data
                   type: object
@@ -1766,8 +2284,8 @@ components:
                     additionalProperties: false
                     properties:
                         callRef:
-                            description: phoneCallRef for GET /phone-calls/{phoneCallRef}
-                            pattern: ^pc_[0-9a-f]{32}$
+                            description: phoneCallRef for GET /phone-calls/{phoneCallRef}; new refs are 20 characters
+                            pattern: ^pc_(?:[0-9a-f]{32}|[A-Za-z0-9_-]{17})$
                             type: string
                         clueId:
                             pattern: ^[0-9]+$
@@ -2050,6 +2568,27 @@ components:
                     type: string
                 selling_points:
                     type: string
+            type: object
+        StaffBusinessVariable:
+            additionalProperties: false
+            description: 生成数字员工使用的单条业务属性。它描述每通电话可能变化的信息，与 businessInfo 企业事实分开。
+            properties:
+                default:
+                    description: 生成和试打时使用的示例默认值。
+                    maxLength: 200
+                    type: string
+                field:
+                    description: 变量的英文 snake_case 字段名。
+                    maxLength: 40
+                    pattern: ^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$
+                    type: string
+                label:
+                    description: 展示给用户的中文名称。
+                    maxLength: 20
+                    type: string
+            required:
+                - field
+                - label
             type: object
         StaffCapabilitiesData:
             additionalProperties: false
@@ -3051,6 +3590,12 @@ components:
                     description: When the draft last changed upstream; lets a host tell same-named drafts apart.
                     format: date-time
                     type: string
+                variables:
+                    description: 保存在草稿中的每通电话业务属性，与 businessInfo 企业事实分开传递。
+                    items:
+                        $ref: '#/components/schemas/StaffBusinessVariable'
+                    maxItems: 30
+                    type: array
                 workspaceRef:
                     $ref: '#/components/schemas/StaffWorkspaceRef'
             required:
@@ -3347,6 +3892,105 @@ paths:
             summary: Total balance of the signed-in enterprise
             tags:
                 - 会话与账户
+            x-whobot-source: openapi
+    /agents/{agent}/business-attributes:
+        get:
+            description: ""
+            operationId: GetEmployeeVariables
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVariablesEnvelope'
+                    description: Business attributes
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Read an employee's business attributes
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
+        post:
+            description: ""
+            operationId: PreviewEmployeeVariables
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EmployeeVariablesSaveRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVariablesPreviewEnvelope'
+                    description: Business attribute preview
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Preview and confirm an employee business attribute change
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
+    /agents/{agent}/business-attributes/confirm:
+        post:
+            description: ""
+            operationId: ConfirmEmployeeVariables
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            additionalProperties: false
+                            properties:
+                                confirmToken:
+                                    minLength: 8
+                                    type: string
+                            required:
+                                - confirmToken
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVariablesOutcomeEnvelope'
+                    description: Business attribute operation
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Confirm an employee business attribute change
+            tags:
+                - 数字员工配置
             x-whobot-source: openapi
     /agents/{agent}/lead-template:
         get:
@@ -4054,6 +4698,144 @@ paths:
             tags:
                 - 上岗状态与版本
             x-whobot-source: openapi
+    /agents/{agent}/voices:
+        get:
+            description: ""
+            operationId: ListEmployeeVoices
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - in: query
+                  name: conversationId
+                  schema:
+                    maxLength: 128
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVoiceListEnvelope'
+                    description: Voice options
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: List the employee's current voice and available voice options
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
+    /agents/{agent}/voices/confirm:
+        post:
+            description: ""
+            operationId: ConfirmEmployeeVoice
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            additionalProperties: false
+                            properties:
+                                confirmToken:
+                                    minLength: 8
+                                    type: string
+                            required:
+                                - confirmToken
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVoiceOutcomeEnvelope'
+                    description: Voice operation
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Confirm an employee voice change
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
+    /agents/{agent}/voices/preview:
+        post:
+            description: ""
+            operationId: PreviewEmployeeVoice
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EmployeeVoiceChangeRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVoicePreviewEnvelope'
+                    description: Voice change preview
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Preview an employee voice change and issue a confirmation token
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
+    /agents/{agent}/voices/sample:
+        post:
+            description: ""
+            operationId: SampleEmployeeVoice
+            parameters:
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EmployeeVoiceSampleRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EmployeeVoiceSampleEnvelope'
+                    description: Voice sample
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Generate a voice sample without changing the employee
+            tags:
+                - 数字员工配置
+            x-whobot-source: openapi
     /agents/creation/benchmarks/{agent}/eligibility:
         get:
             description: |-
@@ -4458,6 +5240,12 @@ paths:
                                         left untouched. Excludes benchmarkRef; recordings and
                                         businessText are refused.
                                     type: string
+                                variables:
+                                    description: 每通电话中可能变化的业务属性，与 businessInfo 企业事实分开传递。
+                                    items:
+                                        $ref: '#/components/schemas/StaffBusinessVariable'
+                                    maxItems: 30
+                                    type: array
                                 workspaceRef:
                                     $ref: '#/components/schemas/StaffWorkspaceRef'
                             required:
@@ -4872,6 +5660,12 @@ paths:
                                         The signed-in enterprise's own agent (agt_ mine ref) this
                                         draft is locked to. Excludes benchmarkRef.
                                     type: string
+                                variables:
+                                    description: 每通电话中可能变化的业务属性，与 businessInfo 企业事实分开传递。
+                                    items:
+                                        $ref: '#/components/schemas/StaffBusinessVariable'
+                                    maxItems: 30
+                                    type: array
                             required:
                                 - expectedRevision
                                 - name
@@ -5327,6 +6121,93 @@ paths:
             tags:
                 - 个人助理
             x-whobot-source: openapi
+    /benchmark-agents:
+        get:
+            description: ""
+            operationId: listBenchmarkAgents
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - in: query
+                  name: keyword
+                  schema:
+                    maxLength: 128
+                    type: string
+                - in: query
+                  name: industry
+                  schema:
+                    maxLength: 64
+                    type: string
+                - description: Exact benchmark industry name. Use instead of industry, keyword and scene.
+                  in: query
+                  name: industryName
+                  schema:
+                    maxLength: 64
+                    type: string
+                - in: query
+                  name: scene
+                  schema:
+                    maxLength: 64
+                    type: string
+                - description: User's words for ranking matching benchmarks.
+                  in: query
+                  name: need
+                  schema:
+                    maxLength: 300
+                    type: string
+                - in: query
+                  name: page
+                  schema:
+                    default: 1
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: pageSize
+                  schema:
+                    default: 20
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AgentListEnvelope'
+                    description: Public benchmark employee list
+                default:
+                    $ref: '#/components/responses/Failure'
+            security: []
+            summary: List public benchmark digital employees
+            tags:
+                - 数字员工查询
+            x-whobot-source: openapi
+    /benchmark-agents/{agent}:
+        get:
+            description: ""
+            operationId: getBenchmarkAgent
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    maxLength: 256
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AgentEnvelope'
+                    description: Public benchmark employee detail
+                default:
+                    $ref: '#/components/responses/Failure'
+            security: []
+            summary: Show a public benchmark digital employee
+            tags:
+                - 数字员工查询
+            x-whobot-source: openapi
     /enterprises:
         get:
             description: |-
@@ -5639,6 +6520,91 @@ paths:
             tags:
                 - 操作进度
             x-whobot-source: openapi
+    /owned-agents:
+        get:
+            description: ""
+            operationId: listOwnedAgents
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - description: Fuzzy match against the employee name.
+                  in: query
+                  name: keyword
+                  schema:
+                    maxLength: 128
+                    type: string
+                - description: Exact employee ID.
+                  in: query
+                  name: agentId
+                  schema:
+                    maxLength: 32
+                    pattern: ^[0-9]+$
+                    type: string
+                - description: 'Employee status: active, completed, paused, or prepare.'
+                  in: query
+                  name: status
+                  schema:
+                    enum:
+                        - active
+                        - completed
+                        - paused
+                        - prepare
+                    type: string
+                - in: query
+                  name: page
+                  schema:
+                    default: 1
+                    minimum: 1
+                    type: integer
+                - in: query
+                  name: pageSize
+                  schema:
+                    default: 20
+                    maximum: 100
+                    minimum: 1
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AgentListEnvelope'
+                    description: Employees visible to the authorized user
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: List employees visible in the current enterprise
+            tags:
+                - 数字员工查询
+            x-whobot-source: openapi
+    /owned-agents/{agent}:
+        get:
+            description: ""
+            operationId: getOwnedAgent
+            parameters:
+                - $ref: '#/components/parameters/RequestID'
+                - in: path
+                  name: agent
+                  required: true
+                  schema:
+                    maxLength: 256
+                    pattern: ^agt_[A-Za-z0-9_-]+$
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/AgentEnvelope'
+                    description: Authorized employee detail
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Show an employee visible in the current enterprise
+            tags:
+                - 数字员工查询
+            x-whobot-source: openapi
     /package-notices:
         get:
             description: |-
@@ -5702,7 +6668,7 @@ paths:
                   schema:
                     maxLength: 2048
                     minLength: 6
-                    pattern: ^pkg1_[A-Za-z0-9_-]+$
+                    pattern: ^pkg(?:1)?_[A-Za-z0-9_-]+$
                     type: string
                 - $ref: '#/components/parameters/RequestID'
             responses:
@@ -5729,7 +6695,7 @@ paths:
                   schema:
                     maxLength: 2048
                     minLength: 6
-                    pattern: ^pkg1_[A-Za-z0-9_-]+$
+                    pattern: ^pkg(?:1)?_[A-Za-z0-9_-]+$
                     type: string
                 - $ref: '#/components/parameters/RequestID'
             requestBody:
@@ -5753,6 +6719,37 @@ paths:
             tags:
                 - 线索与线索包
             x-whobot-source: openapi
+    /packages/{packageRef}/export:
+        post:
+            description: |-
+                Requires owned:read. The server revalidates packageRef and delegates
+                download URL; the AI host presents that link to the customer.
+            operationId: ExportOwnedPackage
+            parameters:
+                - in: path
+                  name: packageRef
+                  required: true
+                  schema:
+                    maxLength: 2048
+                    minLength: 6
+                    pattern: ^pkg(?:1)?_[A-Za-z0-9_-]+$
+                    type: string
+                - $ref: '#/components/parameters/RequestID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/OwnedPackageExportEnvelope'
+                    description: The platform-generated lead export download link.
+                default:
+                    $ref: '#/components/responses/Failure'
+            security:
+                - Bearer: []
+            summary: Export the selected owned lead package using the platform export
+            tags:
+                - 线索与线索包
+            x-whobot-source: openapi
     /packages/{packageRef}/preview:
         post:
             description: ""
@@ -5764,7 +6761,7 @@ paths:
                   schema:
                     maxLength: 2048
                     minLength: 6
-                    pattern: ^pkg1_[A-Za-z0-9_-]+$
+                    pattern: ^pkg(?:1)?_[A-Za-z0-9_-]+$
                     type: string
                 - $ref: '#/components/parameters/RequestID'
             requestBody:

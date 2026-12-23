@@ -57,9 +57,9 @@ title: 上岗状态与版本
 
 ## 接口列表
 
-- [查询上岗状态](getemployeestatus.html)
-- [预览上岗状态变更](previewemployeestatus.html)
-- [提交上岗状态变更](confirmemployeestatus.html)
-- [查询版本列表](getstaffversions.html)
-- [预览版本回退](previewstaffrevert.html)
-- [提交版本回退](confirmstaffrevert.html)
+- [查询上岗状态](get-employee-status.html)
+- [预览上岗状态变更](preview-employee-status.html)
+- [提交上岗状态变更](confirm-employee-status.html)
+- [查询版本列表](get-staff-versions.html)
+- [预览版本回退](preview-staff-revert.html)
+- [提交版本回退](confirm-staff-revert.html)

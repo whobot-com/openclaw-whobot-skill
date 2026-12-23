@@ -47,9 +47,9 @@ title: 个人助理
 
 ## 接口列表
 
-- [查询个人助理列表](listassistants.html)
-- [查询个人助理详情](getassistant.html)
-- [调用个人助理工具](callassistanttool.html)
-- [查询个人助理余额](getassistantwallet.html)
-- [创建充值订单](createassistantrechargeorder.html)
-- [查询充值订单](getassistantrechargeorder.html)
+- [查询个人助理列表](list-assistants.html)
+- [查询个人助理详情](get-assistant.html)
+- [调用个人助理工具](call-assistant-tool.html)
+- [查询个人助理余额](get-assistant-wallet.html)
+- [创建充值订单](create-assistant-recharge-order.html)
+- [查询充值订单](get-assistant-recharge-order.html)

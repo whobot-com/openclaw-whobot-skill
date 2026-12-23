@@ -3,6 +3,7 @@
   pages:
     - { title: 概览, path: index.md }
     - { title: 五分钟上手, path: quickstart.md }
+    - { title: OpenAPI 对接, path: openapi/index.md }
 - section: 各平台接入
   pages:
     - { title: 平台总览, path: install/index.md }

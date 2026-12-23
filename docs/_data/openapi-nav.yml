@@ -6,115 +6,133 @@
 - section: 手机号短信授权
   pages:
     - { title: 模块概览, path: openapi/auth-phone/index.md }
-    - { title: 发起手机号授权, path: openapi/auth-phone/startphoneauthorization.md }
-    - { title: 发送登录验证码, path: openapi/auth-phone/sendphoneauthorizationsms.md }
-    - { title: 校验登录验证码, path: openapi/auth-phone/verifyphoneauthorizationsms.md }
-    - { title: 换取访问令牌, path: openapi/auth-phone/exchangephoneauthorizationtoken.md }
-    - { title: 刷新访问令牌, path: openapi/auth-phone/refreshphoneauthorizationtoken.md }
-    - { title: 退出授权, path: openapi/auth-phone/revokephoneauthorizationtoken.md }
+    - { title: 发起手机号授权, path: openapi/auth-phone/start-phone-authorization.md }
+    - { title: 发送登录验证码, path: openapi/auth-phone/send-phone-authorization-sms.md }
+    - { title: 校验登录验证码, path: openapi/auth-phone/verify-phone-authorization-sms.md }
+    - { title: 换取访问令牌, path: openapi/auth-phone/exchange-phone-authorization-token.md }
+    - { title: 刷新访问令牌, path: openapi/auth-phone/refresh-phone-authorization-token.md }
+    - { title: 退出授权, path: openapi/auth-phone/revoke-phone-authorization-token.md }
 - section: 会话与账户
   pages:
     - { title: 模块概览, path: openapi/session/index.md }
-    - { title: 查询账户余额, path: openapi/session/getaccountbalance.md }
-    - { title: 查询客服联系方式, path: openapi/session/getsupportcontact.md }
-    - { title: 查询可切换的企业, path: openapi/session/listenterprises.md }
-    - { title: 切换当前企业, path: openapi/session/switchenterprise.md }
+    - { title: 查询账户余额, path: openapi/session/get-account-balance.md }
+    - { title: 查询客服联系方式, path: openapi/session/get-support-contact.md }
+    - { title: 查询可切换的企业, path: openapi/session/list-enterprises.md }
+    - { title: 切换当前企业, path: openapi/session/switch-enterprise.md }
 - section: 账户与能力
   pages:
     - { title: 模块概览, path: openapi/me/index.md }
-    - { title: 查询当前账户, path: openapi/me/getcurrentaccount.md }
+    - { title: 查询当前账户, path: openapi/me/get-current-account.md }
+- section: 数字员工查询
+  pages:
+    - { title: 模块概览, path: openapi/agents/index.md }
+    - { title: 查询标杆员工列表, path: openapi/agents/list-benchmark-agents.md }
+    - { title: 查询标杆员工详情, path: openapi/agents/get-benchmark-agent.md }
+    - { title: 查询自有员工列表, path: openapi/agents/list-owned-agents.md }
+    - { title: 查询自有员工详情, path: openapi/agents/get-owned-agent.md }
 - section: 电话试拨
   pages:
     - { title: 模块概览, path: openapi/phone-trial/index.md }
-    - { title: 预览电话试拨, path: openapi/phone-trial/previewphonetrial.md }
-    - { title: 提交电话试拨, path: openapi/phone-trial/createphonetrial.md }
-    - { title: 验证并拨号, path: openapi/phone-trial/verifyphonetrial.md }
-    - { title: 查询通话结果, path: openapi/phone-trial/getphonecall.md }
+    - { title: 预览电话试拨, path: openapi/phone-trial/preview-phone-trial.md }
+    - { title: 提交电话试拨, path: openapi/phone-trial/create-phone-trial.md }
+    - { title: 验证并拨号, path: openapi/phone-trial/verify-phone-trial.md }
+    - { title: 查询通话结果, path: openapi/phone-trial/get-phone-call.md }
 - section: 网页通话
   pages:
     - { title: 模块概览, path: openapi/web-call/index.md }
-    - { title: 预览网页通话, path: openapi/web-call/previewwebcall.md }
-    - { title: 提交网页通话, path: openapi/web-call/createwebcall.md }
-    - { title: 查询当前网页通话, path: openapi/web-call/getwebcallcurrent.md }
-    - { title: 取消当前网页通话, path: openapi/web-call/deletewebcallcurrent.md }
-    - { title: 查询指定网页通话, path: openapi/web-call/getwebcall.md }
-- section: 创建数字员工：草稿与材料
+    - { title: 预览网页通话, path: openapi/web-call/preview-web-call.md }
+    - { title: 提交网页通话, path: openapi/web-call/create-web-call.md }
+    - { title: 查询当前网页通话, path: openapi/web-call/get-web-call-current.md }
+    - { title: 取消当前网页通话, path: openapi/web-call/delete-web-call-current.md }
+    - { title: 查询指定网页通话, path: openapi/web-call/get-web-call.md }
+- section: 创建数字员工：草稿材料
   pages:
     - { title: 模块概览, path: openapi/staff-create/index.md }
-    - { title: 查询创建能力, path: openapi/staff-create/getstaffcapabilities.md }
-    - { title: 检查标杆能否用于创建, path: openapi/staff-create/checkstaffbenchmark.md }
-    - { title: 检查参考员工能否用于创建, path: openapi/staff-create/checkstaffreference.md }
-    - { title: 创建草稿, path: openapi/staff-create/createstaffworkspace.md }
-    - { title: 查询草稿列表, path: openapi/staff-create/liststaffworkspaces.md }
-    - { title: 查询当前草稿, path: openapi/staff-create/getcurrentstaffworkspace.md }
-    - { title: 查询草稿详情, path: openapi/staff-create/getstaffworkspace.md }
-    - { title: 登记材料, path: openapi/staff-create/createstaffmaterial.md }
-    - { title: 完成材料上传, path: openapi/staff-create/completestaffmaterial.md }
-    - { title: 查询材料, path: openapi/staff-create/getstaffmaterial.md }
-    - { title: 重试材料处理, path: openapi/staff-create/retrystaffmaterial.md }
-- section: 创建数字员工：提交与雇佣
+    - { title: 查询创建能力, path: openapi/staff-create/get-staff-capabilities.md }
+    - { title: 检查标杆能否用于创建, path: openapi/staff-create/check-staff-benchmark.md }
+    - { title: 检查参考员工能否用于创建, path: openapi/staff-create/check-staff-reference.md }
+    - { title: 创建草稿, path: openapi/staff-create/create-staff-workspace.md }
+    - { title: 查询草稿列表, path: openapi/staff-create/list-staff-workspaces.md }
+    - { title: 查询当前草稿, path: openapi/staff-create/get-current-staff-workspace.md }
+    - { title: 查询草稿详情, path: openapi/staff-create/get-staff-workspace.md }
+    - { title: 登记材料, path: openapi/staff-create/create-staff-material.md }
+    - { title: 完成材料上传, path: openapi/staff-create/complete-staff-material.md }
+    - { title: 查询材料, path: openapi/staff-create/get-staff-material.md }
+    - { title: 重试材料处理, path: openapi/staff-create/retry-staff-material.md }
+- section: 创建数字员工：提交雇佣
   pages:
     - { title: 模块概览, path: openapi/staff-submit/index.md }
-    - { title: 保存草稿内容, path: openapi/staff-submit/savestaffdraft.md }
-    - { title: 预览创建, path: openapi/staff-submit/preparestaffcreation.md }
-    - { title: 提交创建, path: openapi/staff-submit/confirmstaffcreation.md }
-    - { title: 找回创建进度, path: openapi/staff-submit/recoverstaffcreation.md }
-    - { title: 预览雇佣, path: openapi/staff-submit/previewstaffhire.md }
-    - { title: 提交雇佣, path: openapi/staff-submit/confirmstaffhire.md }
+    - { title: 保存草稿内容, path: openapi/staff-submit/save-staff-draft.md }
+    - { title: 预览创建, path: openapi/staff-submit/prepare-staff-creation.md }
+    - { title: 提交创建, path: openapi/staff-submit/confirm-staff-creation.md }
+    - { title: 找回创建进度, path: openapi/staff-submit/recover-staff-creation.md }
+    - { title: 预览雇佣, path: openapi/staff-submit/preview-staff-hire.md }
+    - { title: 提交雇佣, path: openapi/staff-submit/confirm-staff-hire.md }
 - section: 创建数字员工：录音方式
   pages:
     - { title: 模块概览, path: openapi/staff-create-recording/index.md }
-    - { title: 登记录音, path: openapi/staff-create-recording/createstaffupload.md }
-    - { title: 完成录音上传, path: openapi/staff-create-recording/completestaffupload.md }
-    - { title: 预览创建（录音）, path: openapi/staff-create-recording/preparestaffrun.md }
-    - { title: 提交创建（录音）, path: openapi/staff-create-recording/createstaffrun.md }
+    - { title: 登记录音, path: openapi/staff-create-recording/create-staff-upload.md }
+    - { title: 完成录音上传, path: openapi/staff-create-recording/complete-staff-upload.md }
+    - { title: 预览创建（录音）, path: openapi/staff-create-recording/prepare-staff-run.md }
+    - { title: 提交创建（录音）, path: openapi/staff-create-recording/create-staff-run.md }
 - section: 上岗状态与版本
   pages:
     - { title: 模块概览, path: openapi/employee/index.md }
-    - { title: 查询上岗状态, path: openapi/employee/getemployeestatus.md }
-    - { title: 预览上岗状态变更, path: openapi/employee/previewemployeestatus.md }
-    - { title: 提交上岗状态变更, path: openapi/employee/confirmemployeestatus.md }
-    - { title: 查询版本列表, path: openapi/employee/getstaffversions.md }
-    - { title: 预览版本回退, path: openapi/employee/previewstaffrevert.md }
-    - { title: 提交版本回退, path: openapi/employee/confirmstaffrevert.md }
+    - { title: 查询上岗状态, path: openapi/employee/get-employee-status.md }
+    - { title: 预览上岗状态变更, path: openapi/employee/preview-employee-status.md }
+    - { title: 提交上岗状态变更, path: openapi/employee/confirm-employee-status.md }
+    - { title: 查询版本列表, path: openapi/employee/get-staff-versions.md }
+    - { title: 预览版本回退, path: openapi/employee/preview-staff-revert.md }
+    - { title: 提交版本回退, path: openapi/employee/confirm-staff-revert.md }
+- section: 数字员工配置
+  pages:
+    - { title: 模块概览, path: openapi/employee-config/index.md }
+    - { title: 查询员工音色, path: openapi/employee-config/list-employee-voices.md }
+    - { title: 试听员工音色, path: openapi/employee-config/sample-employee-voice.md }
+    - { title: 预览音色修改, path: openapi/employee-config/preview-employee-voice.md }
+    - { title: 提交音色修改, path: openapi/employee-config/confirm-employee-voice.md }
+    - { title: 查询员工业务属性, path: openapi/employee-config/get-employee-variables.md }
+    - { title: 预览业务属性修改, path: openapi/employee-config/preview-employee-variables.md }
+    - { title: 提交业务属性修改, path: openapi/employee-config/confirm-employee-variables.md }
 - section: 调优
   pages:
     - { title: 模块概览, path: openapi/tune/index.md }
-    - { title: 登记调优材料, path: openapi/tune/registertunematerial.md }
-    - { title: 完成调优材料上传, path: openapi/tune/completetunematerial.md }
-    - { title: 查询调优材料, path: openapi/tune/gettunematerial.md }
-    - { title: 重试调优材料处理, path: openapi/tune/retrytunematerial.md }
-    - { title: 预览调优, path: openapi/tune/previewstafftune.md }
-    - { title: 提交调优, path: openapi/tune/confirmstafftune.md }
+    - { title: 登记调优材料, path: openapi/tune/register-tune-material.md }
+    - { title: 完成调优材料上传, path: openapi/tune/complete-tune-material.md }
+    - { title: 查询调优材料, path: openapi/tune/get-tune-material.md }
+    - { title: 重试调优材料处理, path: openapi/tune/retry-tune-material.md }
+    - { title: 预览调优, path: openapi/tune/preview-staff-tune.md }
+    - { title: 提交调优, path: openapi/tune/confirm-staff-tune.md }
 - section: 线索与线索包
   pages:
     - { title: 模块概览, path: openapi/leads/index.md }
-    - { title: 下载线索模板, path: openapi/leads/getagentleadtemplate.md }
-    - { title: 上传线索, path: openapi/leads/submitagentleadupload.md }
-    - { title: 查询线索包列表, path: openapi/leads/listownedpackages.md }
-    - { title: 查询线索包详情, path: openapi/leads/getownedpackage.md }
-    - { title: 预览线索包启停, path: openapi/leads/previewownedpackage.md }
-    - { title: 提交线索包启停, path: openapi/leads/confirmownedpackage.md }
-    - { title: 查询上传线索包状态, path: openapi/leads/getuploadpackagestatus.md }
-    - { title: 登记线索包完成通知, path: openapi/leads/watchuploadpackage.md }
-    - { title: 查询线索包完成通知, path: openapi/leads/listpackagenotices.md }
-    - { title: 确认线索包完成通知, path: openapi/leads/ackpackagenotice.md }
+    - { title: 下载线索模板, path: openapi/leads/get-agent-lead-template.md }
+    - { title: 上传线索, path: openapi/leads/submit-agent-lead-upload.md }
+    - { title: 查询线索包列表, path: openapi/leads/list-owned-packages.md }
+    - { title: 查询线索包详情, path: openapi/leads/get-owned-package.md }
+    - { title: 导出线索包拨打结果, path: openapi/leads/export-owned-package.md }
+    - { title: 预览线索包启停, path: openapi/leads/preview-owned-package.md }
+    - { title: 提交线索包启停, path: openapi/leads/confirm-owned-package.md }
+    - { title: 查询上传线索包状态, path: openapi/leads/get-upload-package-status.md }
+    - { title: 登记线索包完成通知, path: openapi/leads/watch-upload-package.md }
+    - { title: 查询线索包完成通知, path: openapi/leads/list-package-notices.md }
+    - { title: 确认线索包完成通知, path: openapi/leads/ack-package-notice.md }
 - section: 个人助理
   pages:
     - { title: 模块概览, path: openapi/assistant/index.md }
-    - { title: 查询个人助理列表, path: openapi/assistant/listassistants.md }
-    - { title: 查询个人助理详情, path: openapi/assistant/getassistant.md }
-    - { title: 调用个人助理工具, path: openapi/assistant/callassistanttool.md }
-    - { title: 查询个人助理余额, path: openapi/assistant/getassistantwallet.md }
-    - { title: 创建充值订单, path: openapi/assistant/createassistantrechargeorder.md }
-    - { title: 查询充值订单, path: openapi/assistant/getassistantrechargeorder.md }
+    - { title: 查询个人助理列表, path: openapi/assistant/list-assistants.md }
+    - { title: 查询个人助理详情, path: openapi/assistant/get-assistant.md }
+    - { title: 调用个人助理工具, path: openapi/assistant/call-assistant-tool.md }
+    - { title: 查询个人助理余额, path: openapi/assistant/get-assistant-wallet.md }
+    - { title: 创建充值订单, path: openapi/assistant/create-assistant-recharge-order.md }
+    - { title: 查询充值订单, path: openapi/assistant/get-assistant-recharge-order.md }
 - section: 操作进度
   pages:
     - { title: 模块概览, path: openapi/operations/index.md }
-    - { title: 查询操作列表, path: openapi/operations/listoperations.md }
-    - { title: 查询操作详情, path: openapi/operations/getoperation.md }
-    - { title: 预览重试, path: openapi/operations/previewoperationretry.md }
-    - { title: 提交重试, path: openapi/operations/retryoperation.md }
+    - { title: 查询操作列表, path: openapi/operations/list-operations.md }
+    - { title: 查询操作详情, path: openapi/operations/get-operation.md }
+    - { title: 预览重试, path: openapi/operations/preview-operation-retry.md }
+    - { title: 提交重试, path: openapi/operations/retry-operation.md }
 - section: Agent 可读
   pages:
     - { title: 分组索引, path: openapi/llms.txt }

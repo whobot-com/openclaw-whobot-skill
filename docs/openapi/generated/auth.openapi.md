@@ -8,7 +8,7 @@
 
 ## 使用场景与调用顺序
 
-企业 HTTP 客户端通过手机号和短信验证码完成授权。服务端保留设备、客户端和 OAuth 细节，客户只需保存返回的授权会话和令牌。
+HTTP 客户端通过手机号和短信验证码完成授权。服务端保留设备、客户端和 OAuth 细节，客户只需保存返回的授权会话和令牌。
 
 **首次授权顺序**
 
@@ -16,7 +16,7 @@
 2. 给手机号发送验证码。
 3. 提交用户收到的验证码。
 4. 用授权会话换取访问令牌和刷新令牌。
-5. 携带访问令牌调用企业 API。
+5. 携带访问令牌调用 API。
 
 ## 发起手机号授权
 
@@ -233,7 +233,7 @@ curl -X POST "$BASE/api/v1/auth/phone/sessions/$AUTH_SESSION/verify" \
 ### 响应参数
 
 <div class="data-list">
-<div class="data-row"><div class="data-key"><code>access_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">企业 API 访问令牌</span></div></div></div>
+<div class="data-row"><div class="data-key"><code>access_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">API 访问令牌</span></div></div></div>
 <div class="data-row"><div class="data-key"><code>refresh_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">用于刷新访问令牌的刷新令牌</span></div></div></div>
 <div class="data-row"><div class="data-key"><code>token_type</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">固定为 <code>bearer</code></span></div></div></div>
 <div class="data-row"><div class="data-key"><code>expires_in</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">int</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">访问令牌有效秒数（最小 1）</span></div></div></div>
@@ -292,7 +292,7 @@ curl -X POST "$BASE/api/v1/auth/phone/tokens" \
 ### 响应参数
 
 <div class="data-list">
-<div class="data-row"><div class="data-key"><code>access_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">新的企业 API 访问令牌</span></div></div></div>
+<div class="data-row"><div class="data-key"><code>access_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">新的API 访问令牌</span></div></div></div>
 <div class="data-row"><div class="data-key"><code>refresh_token</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">新的刷新令牌，必须覆盖保存旧值</span></div></div></div>
 <div class="data-row"><div class="data-key"><code>token_type</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">string</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">固定为 <code>bearer</code></span></div></div></div>
 <div class="data-row"><div class="data-key"><code>expires_in</code></div><div class="data-details"><div class="data-detail"><span class="data-label">类型</span><span class="data-value">int</span></div><div class="data-detail"><span class="data-label">说明</span><span class="data-value">访问令牌有效秒数（最小 1）</span></div></div></div>

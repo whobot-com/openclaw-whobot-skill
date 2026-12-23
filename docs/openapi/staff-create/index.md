@@ -1,9 +1,9 @@
 ---
 layout: openapi
-title: 创建数字员工：草稿与材料
+title: 创建数字员工：草稿材料
 ---
 
-# 创建数字员工：草稿与材料
+# 创建数字员工：草稿材料
 
 
 ## 使用场景与调用顺序
@@ -61,14 +61,14 @@ title: 创建数字员工：草稿与材料
 
 ## 接口列表
 
-- [查询创建能力](getstaffcapabilities.html)
-- [检查标杆能否用于创建](checkstaffbenchmark.html)
-- [检查参考员工能否用于创建](checkstaffreference.html)
-- [创建草稿](createstaffworkspace.html)
-- [查询草稿列表](liststaffworkspaces.html)
-- [查询当前草稿](getcurrentstaffworkspace.html)
-- [查询草稿详情](getstaffworkspace.html)
-- [登记材料](createstaffmaterial.html)
-- [完成材料上传](completestaffmaterial.html)
-- [查询材料](getstaffmaterial.html)
-- [重试材料处理](retrystaffmaterial.html)
+- [查询创建能力](get-staff-capabilities.html)
+- [检查标杆能否用于创建](check-staff-benchmark.html)
+- [检查参考员工能否用于创建](check-staff-reference.html)
+- [创建草稿](create-staff-workspace.html)
+- [查询草稿列表](list-staff-workspaces.html)
+- [查询当前草稿](get-current-staff-workspace.html)
+- [查询草稿详情](get-staff-workspace.html)
+- [登记材料](create-staff-material.html)
+- [完成材料上传](complete-staff-material.html)
+- [查询材料](get-staff-material.html)
+- [重试材料处理](retry-staff-material.html)

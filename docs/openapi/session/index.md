@@ -37,7 +37,7 @@ title: 会话与账户
 
 ## 接口列表
 
-- [查询账户余额](getaccountbalance.html)
-- [查询客服联系方式](getsupportcontact.html)
-- [查询可切换的企业](listenterprises.html)
-- [切换当前企业](switchenterprise.html)
+- [查询账户余额](get-account-balance.html)
+- [查询客服联系方式](get-support-contact.html)
+- [查询可切换的企业](list-enterprises.html)
+- [切换当前企业](switch-enterprise.html)

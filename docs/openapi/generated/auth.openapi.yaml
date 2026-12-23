@@ -72,7 +72,7 @@ components:
         OAuthTokenResponse:
             properties:
                 access_token:
-                    description: 调用企业 API 时使用的访问令牌。
+                    description: 调用 API 时使用的访问令牌。
                     type: string
                     writeOnly: true
                 expires_in:

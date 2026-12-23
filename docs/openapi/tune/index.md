@@ -52,9 +52,9 @@ title: 调优
 
 ## 接口列表
 
-- [登记调优材料](registertunematerial.html)
-- [完成调优材料上传](completetunematerial.html)
-- [查询调优材料](gettunematerial.html)
-- [重试调优材料处理](retrytunematerial.html)
-- [预览调优](previewstafftune.html)
-- [提交调优](confirmstafftune.html)
+- [登记调优材料](register-tune-material.html)
+- [完成调优材料上传](complete-tune-material.html)
+- [查询调优材料](get-tune-material.html)
+- [重试调优材料处理](retry-tune-material.html)
+- [预览调优](preview-staff-tune.html)
+- [提交调优](confirm-staff-tune.html)

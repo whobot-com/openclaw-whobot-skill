@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign page_title = page.title | default: 'WhoBot（呼波特）OpenAPI' %}
   <title>{{ page_title }} · WhoBot（呼波特）OpenAPI</title>
-  <meta name="description" content="呼波特企业 OpenAPI 参考文档">
+  <meta name="description" content="呼波特 OpenAPI 参考文档">
   <link rel="canonical" href="{{ site.canonical_base }}/openapi/{{ page.path | replace: 'openapi/', '' | replace: '.md', '.html' }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <style>
@@ -24,13 +24,12 @@
     .page-toc a:hover,.page-toc a.active{color:var(--api-blue);border-left-color:var(--api-blue);padding-left:10px}
     .page-toc a.toc-h3{padding-left:12px;font-size:11px}
     .page-toc a.toc-h3:hover,.page-toc a.toc-h3.active{padding-left:22px}
-    .api-page-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:24px;align-items:start;max-width:none;margin:0}
+    .api-page-shell{display:block;max-width:1040px;margin:0 auto;width:100%}
     .module-page-shell{max-width:944px;margin:0 auto;width:100%}
     .nav-title{font-size:14px!important;font-weight:700!important;color:#162333!important;letter-spacing:0!important}
     .sidebar a{font-size:14px}
     .sidebar a.module-link{font-weight:650;color:#2f6f9f;background:#f3f6fb}
     .api-note{margin:0 0 18px;padding:10px 12px;border-left:3px solid #d77739;background:#fff8ee;color:#566777;font-size:.9rem}
-    .api-page-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:24px;align-items:start;max-width:none}
     .api-page-shell .doc,.module-page-shell .doc{min-width:0;max-width:none}
     .api-page-shell .doc,.module-page-shell .doc{padding:38px 42px;background:var(--api-card);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 1px 2px rgba(15,30,61,.04),0 20px 48px rgba(41,83,150,.10)}
     .doc h1{margin-top:0;font-size:36px;letter-spacing:-.035em;color:var(--api-ink)}
@@ -68,14 +67,9 @@
     .data-label{color:#687788;font-size:12px;line-height:1.6;white-space:nowrap}
     .data-value{color:#536273;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
     .data-value code{padding:1px 4px;background:#eef3f1;color:#2f6f9f;font-size:.9em}
-    .api-rail{position:sticky;top:78px;min-width:0;margin:0;padding:16px;border:1px solid #d9e1e9;border-radius:12px;background:#102943;color:#deeceb;box-shadow:0 12px 28px rgba(16,41,67,.12)}
-    .api-rail .method{display:inline-block;padding:3px 6px;color:#102943;background:#efb36e;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace}
-    .api-rail .path{display:block;margin-top:8px;color:#c7dce0;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
-    .api-rail .label{margin-top:17px;color:#9cb5c0;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
-    .api-rail pre{max-height:300px;min-width:0;margin:7px 0 0;padding:12px;overflow:auto;color:#deeceb;background:#0c2135;border:1px solid #294a61;border-radius:8px;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
     @media(max-width:1760px){.shell{max-width:none}.content{padding-right:32px}.content-layout{grid-template-columns:minmax(0,1fr) 176px;gap:28px}}
-    @media(max-width:1180px){.shell{grid-template-columns:220px minmax(0,1fr)}.content{padding:24px 24px 64px}.api-page-shell{grid-template-columns:minmax(0,1fr) 360px;gap:20px}}
-    @media(max-width:980px){.content-layout{display:block}.page-toc{display:none}.api-page-shell{display:block}.api-rail{position:static;margin-top:24px}.data-row{display:block}.data-details{margin-top:8px}.api-page-shell .doc,.module-page-shell .doc{padding:28px;border-radius:18px}}
+    @media(max-width:1180px){.shell{grid-template-columns:220px minmax(0,1fr)}.content{padding:24px 24px 64px}}
+    @media(max-width:980px){.content-layout{display:block}.page-toc{display:none}.data-row{display:block}.data-details{margin-top:8px}.api-page-shell .doc,.module-page-shell .doc{padding:28px;border-radius:18px}}
     @media(max-width:900px){.shell{display:block}.sidebar{position:fixed;width:280px}.content{padding:24px 20px 64px}}
     @media(max-width:640px){.content{padding:16px 12px 48px}.api-page-shell .doc,.module-page-shell .doc{padding:22px 18px;border-radius:14px}.doc h1{font-size:30px}}
   </style>
@@ -96,7 +90,7 @@
 </header>
 <div class="shell">
   <aside id="sidebar" class="sidebar" aria-label="OpenAPI 文档目录">
-    {% for group in site.data.openapi_nav %}
+    {% for group in site.data["openapi-nav"] %}
     <div class="nav-group">
       <p class="nav-title">{{ group.section }}</p>
       <ul>
@@ -113,18 +107,8 @@
     <div class="content-layout">
       <div class="{% if page.api_method %}api-page-shell{% else %}module-page-shell{% endif %}">
         <article class="doc">
-          <p class="api-note">本专区只包含企业 HTTP OpenAPI。文档可匿名阅读不代表 API 可匿名调用；需要受保护能力时，请先完成手机号短信授权。</p>
           {{ content }}
         </article>
-        {% if page.api_method %}
-        <aside class="api-rail" aria-label="接口摘要">
-          <span class="method">{{ page.api_method }}</span>
-          <span class="path">{{ page.api_path }}</span>
-          {% if page.api_summary != empty %}<div class="label">接口说明</div><div>{{ page.api_summary }}</div>{% endif %}
-          {% if page.api_request != empty %}<div class="label">请求示例</div><pre>{{ page.api_request | escape }}</pre>{% endif %}
-          {% if page.api_response != empty %}<div class="label">响应示例</div><pre>{{ page.api_response | escape }}</pre>{% endif %}
-        </aside>
-        {% endif %}
       </div>
       {% unless page.api_method %}
       <aside class="page-toc" data-page-toc aria-label="本页目录">

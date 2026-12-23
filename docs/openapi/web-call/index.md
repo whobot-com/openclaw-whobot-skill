@@ -67,8 +67,8 @@ title: 网页通话
 
 ## 接口列表
 
-- [预览网页通话](previewwebcall.html)
-- [提交网页通话](createwebcall.html)
-- [查询当前网页通话](getwebcallcurrent.html)
-- [取消当前网页通话](deletewebcallcurrent.html)
-- [查询指定网页通话](getwebcall.html)
+- [预览网页通话](preview-web-call.html)
+- [提交网页通话](create-web-call.html)
+- [查询当前网页通话](get-web-call-current.html)
+- [取消当前网页通话](delete-web-call-current.html)
+- [查询指定网页通话](get-web-call.html)

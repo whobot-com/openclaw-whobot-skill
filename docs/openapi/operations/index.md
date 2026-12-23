@@ -65,7 +65,7 @@ title: 操作进度
 
 ## 接口列表
 
-- [查询操作列表](listoperations.html)
-- [查询操作详情](getoperation.html)
-- [预览重试](previewoperationretry.html)
-- [提交重试](retryoperation.html)
+- [查询操作列表](list-operations.html)
+- [查询操作详情](get-operation.html)
+- [预览重试](preview-operation-retry.html)
+- [提交重试](retry-operation.html)

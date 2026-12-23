@@ -38,18 +38,19 @@ title: 线索与线索包
 - 上传线索 返回 `followUp` 时，表示这个线索包可以跟进到完成。不能接收主动通知的宿主可以问用户要不要定时查询，再按 `followUp.until` 调 查询上传线索包状态；能接收主动通知的客户端由服务端推送，不建定时任务。
 - 导入成功只表示线索进了线索包，不代表电话已经拨出。是否拨打取决于数字员工的上岗状态、拨打时段、余额和线路。
 - 提交线索包启停 返回 `accepted` 只表示交付平台收下了请求，状态变化要以 查询线索包详情 读到的 `status` 为准。
-- `packageRef` 绑定了签发时的登录授权和查询日期范围。重新登录后旧的 `packageRef` 会失效，重新调 查询线索包列表 取新的。
+- `packageRef` 绑定签发时的登录授权和查询日期范围，有效期 7 天。重新登录或引用过期后旧的 `packageRef` 不能再用，重新调 查询线索包列表 取新的。
 
 
 ## 接口列表
 
-- [下载线索模板](getagentleadtemplate.html)
-- [上传线索](submitagentleadupload.html)
-- [查询线索包列表](listownedpackages.html)
-- [查询线索包详情](getownedpackage.html)
-- [预览线索包启停](previewownedpackage.html)
-- [提交线索包启停](confirmownedpackage.html)
-- [查询上传线索包状态](getuploadpackagestatus.html)
-- [登记线索包完成通知](watchuploadpackage.html)
-- [查询线索包完成通知](listpackagenotices.html)
-- [确认线索包完成通知](ackpackagenotice.html)
+- [下载线索模板](get-agent-lead-template.html)
+- [上传线索](submit-agent-lead-upload.html)
+- [查询线索包列表](list-owned-packages.html)
+- [查询线索包详情](get-owned-package.html)
+- [导出线索包拨打结果](export-owned-package.html)
+- [预览线索包启停](preview-owned-package.html)
+- [提交线索包启停](confirm-owned-package.html)
+- [查询上传线索包状态](get-upload-package-status.html)
+- [登记线索包完成通知](watch-upload-package.html)
+- [查询线索包完成通知](list-package-notices.html)
+- [确认线索包完成通知](ack-package-notice.html)

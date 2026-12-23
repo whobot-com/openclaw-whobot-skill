@@ -50,7 +50,7 @@ title: 创建数字员工：录音方式
 
 ## 接口列表
 
-- [登记录音](createstaffupload.html)
-- [完成录音上传](completestaffupload.html)
-- [预览创建（录音）](preparestaffrun.html)
-- [提交创建（录音）](createstaffrun.html)
+- [登记录音](create-staff-upload.html)
+- [完成录音上传](complete-staff-upload.html)
+- [预览创建（录音）](prepare-staff-run.html)
+- [提交创建（录音）](create-staff-run.html)

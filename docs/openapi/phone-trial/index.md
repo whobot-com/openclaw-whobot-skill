@@ -45,7 +45,7 @@ title: 电话试拨
 
 ## 接口列表
 
-- [预览电话试拨](previewphonetrial.html)
-- [提交电话试拨](createphonetrial.html)
-- [验证并拨号](verifyphonetrial.html)
-- [查询通话结果](getphonecall.html)
+- [预览电话试拨](preview-phone-trial.html)
+- [提交电话试拨](create-phone-trial.html)
+- [验证并拨号](verify-phone-trial.html)
+- [查询通话结果](get-phone-call.html)

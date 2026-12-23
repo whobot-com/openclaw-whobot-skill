@@ -37,7 +37,7 @@ function pageUrl(file) {
   return relative === "index.html" ? `${site}/` : `${site}/${relative}`;
 }
 
-let full = `# WhoBot（呼波特）OpenAPI 文档（全文）\n\n> 本文件由 docs/scripts/build-openapi-llms.mjs 生成，只包含企业 HTTP OpenAPI 内容。\n> 文档分组与官网目录共用同一份导航。\n> 索引：${site}/llms.txt\n\n`;
+let full = `# WhoBot（呼波特）OpenAPI 文档（全文）\n\n> 本文件由 docs/scripts/build-openapi-llms.mjs 生成，只包含呼波特 HTTP API 内容。\n> 文档分组与官网目录共用同一份导航。\n> 索引：${site}/llms.txt\n\n`;
 for (const group of groups) {
   if (group.pages.length === 0) continue;
   full += `\n## ${group.title}\n`;

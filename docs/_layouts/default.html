@@ -39,7 +39,8 @@
         {% for p in group.pages %}
         {% assign href = p.path | replace: '.md', '.html' | prepend: '/' %}
         {% if href == '/index.html' %}{% assign href = '/' %}{% endif %}
-        {% assign href = href | replace: '/index.html', '/' %}
+        {% if href == '/openapi/index.html' %}{% assign href = '/openapi/' %}{% endif %}
+        {% assign href = href | replace: '/openapi/index.html', '/openapi/' %}
         <li><a href="{{ href | relative_url }}"{% if page.path == p.path %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
         {% endfor %}
       </ul>

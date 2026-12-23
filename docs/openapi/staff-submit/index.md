@@ -1,9 +1,9 @@
 ---
 layout: openapi
-title: 创建数字员工：提交与雇佣
+title: 创建数字员工：提交雇佣
 ---
 
-# 创建数字员工：提交与雇佣
+# 创建数字员工：提交雇佣
 
 
 ## 使用场景与调用顺序
@@ -52,9 +52,9 @@ title: 创建数字员工：提交与雇佣
 
 ## 接口列表
 
-- [保存草稿内容](savestaffdraft.html)
-- [预览创建](preparestaffcreation.html)
-- [提交创建](confirmstaffcreation.html)
-- [找回创建进度](recoverstaffcreation.html)
-- [预览雇佣](previewstaffhire.html)
-- [提交雇佣](confirmstaffhire.html)
+- [保存草稿内容](save-staff-draft.html)
+- [预览创建](prepare-staff-creation.html)
+- [提交创建](confirm-staff-creation.html)
+- [找回创建进度](recover-staff-creation.html)
+- [预览雇佣](preview-staff-hire.html)
+- [提交雇佣](confirm-staff-hire.html)
