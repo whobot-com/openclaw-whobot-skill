@@ -12,7 +12,7 @@ description: 呼波特 Skill 如何驱动 @whobot/cli：目录结构、预检、
 ```text
 whobot-phonecall-skill/
 ├── SKILL.md          # 入口：身份、说话方式、路由表、规则、动作表
-├── release.json      # skillVersion 2.2.4、protocol 2、CLI 包名与渠道、协议链接
+├── release.json      # skillVersion 2.2.5、protocol 2、CLI 包名与渠道、协议链接
 └── references/       # 按需读取的旅程说明
     ├── protocol.md       协议执行与示例
     ├── setup.md          安装、自检与排障
@@ -23,7 +23,8 @@ whobot-phonecall-skill/
     ├── try-a-call.md     通话体验
     ├── personal-assistant.md 个人助理通用流程（按服务端说明书）
     ├── create-agent.md   创建员工
-    ├── adjust-agent.md   调优、撤销与员工状态
+    ├── adjust-agent.md   自有员工配置、调优与状态
+    ├── employee-voice-and-business-attributes.md 音色、语速、业务属性与意向判定调优
     └── leads.md          线索与线索包
 ```
 
@@ -34,7 +35,7 @@ Skill 只含纯文本，不含脚本、二进制或密钥。所有业务动作�
 第一次用到 CLI 时运行：
 
 ```bash
-whobot status --skill 2.2.4
+whobot status --skill 2.2.5
 ```
 
 - 命令不存在或协议不是 2：按 setup 安装 / 更新（`npx --yes @whobot/cli@latest install`）。
@@ -73,18 +74,16 @@ whobot status --skill 2.2.4
 - 同一条命令失败两次就停，不换参数重试；是否提交问题按 Skill 的“出问题怎么办”。
 - `data.state=unknown` 时不重拨、不重传、不重建，只运行系统给出的查询。
 
-## 入口命令一览
+## 工具发现与入口
 
-| 旅程 | 入口 |
+一级入口使用 `whobot schema`，按用户目标查询对应领域，再沿返回的 `commands[].path` 获取当前参数、约束、确认要求和权限。工具说明不代表当前用户已经授权，也不代表当前员工有对应能力。已有 `next.command` 时只按本次返回继续。
+
+| 领域 | 查询入口 |
 |---|---|
-| 状态 / 自检 / 排障 | `whobot status`、`whobot doctor`、`whobot support`、`whobot update`、`whobot version` |
-| 反馈问题 | `whobot support report …`、`whobot support list`、`whobot support show <编号>`、`whobot support confirm <编号>`、`whobot support reply <编号> --message …` |
-| 账号 | `whobot login --phone <手机号>`、`whobot login --space personal`、`whobot logout`、`whobot reset`、`whobot balance`、`whobot enterprise list`、`whobot enterprise switch [企业编号]` |
-| 员工 | `whobot agents list --benchmark --need <原话>`、`whobot agents list --mine`、`whobot agents show <agent>` |
-| 通话 | `whobot call start <agent> --via web|phone`、`whobot call show`、`whobot call wait`、`whobot call cancel` |
-| 个人助理 | `whobot assistant list`、`whobot assistant show <助理名>`、`whobot <助理名> <工具名> --参数名 值`、`whobot <助理名> <工具名> --help` |
-| 创建 | `whobot agents create --recording|--document|--benchmark|--business-text …`、`whobot ops list`、`whobot ops show <op>` |
-| 调优 | `whobot agents tune <agent> …`、`whobot agents versions <agent>`、`whobot agents revert <agent>` |
-| 线索 | `whobot leads template <agent>`、`whobot leads upload <agent> …`、`whobot packages list|show|pause|resume` |
+| 状态、自检、排障 | `whobot schema status` |
+| 登录、余额、企业 | `whobot schema login`、`whobot schema balance`、`whobot schema enterprise` |
+| 标杆、员工、通话 | `whobot schema agents`、`whobot schema call` |
+| 创建、员工配置与调优 | `whobot schema agents create`、`whobot schema agents` |
+| 线索、线索包与已提交操作 | `whobot schema leads`、`whobot schema packages`、`whobot schema ops` |
 
-参数细节以 Skill 内对应的 `references/*.md` 为准：[在 GitHub 查看](https://github.com/whobot-ai/skills/tree/main/skills/whobot-phonecall-skill/references)。
+不要根据旧命令表自行拼接参数或确认令牌。参数细节以本次 Schema 和 `references/*.md` 为准：[在 GitHub 查看](https://github.com/whobot-ai/skills/tree/main/skills/whobot-phonecall-skill/references)。
